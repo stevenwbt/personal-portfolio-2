@@ -13,6 +13,10 @@ export default function CaseLayout({
   hero,
   heroAlt,
   heroFit = 'cover',
+  /* A composed hero (artwork plus live elements) in place of a single image. */
+  heroNode,
+  /* A study's own title block, in place of the default title and meta grid. */
+  header,
   sections,
   meta,
   children,
@@ -90,7 +94,9 @@ export default function CaseLayout({
               which should fill.
             */}
             {/* A study whose art isn't in yet still gets its shape held. */}
-            {hero ? (
+            {heroNode ? (
+              heroNode
+            ) : hero ? (
               <Figure
                 src={hero}
                 alt={heroAlt}
@@ -104,26 +110,28 @@ export default function CaseLayout({
               <Slot label={heroAlt} ratio="2200 / 822" />
             )}
 
-            <div>
-              <h1 className="font-serif text-[clamp(2rem,3.6vw,3.2rem)] leading-[1.05] font-normal">
-                {title}
-              </h1>
+            {header ?? (
+              <div>
+                <h1 className="font-serif text-[clamp(2rem,3.6vw,3.2rem)] leading-[1.05] font-normal">
+                  {title}
+                </h1>
 
-              <dl className="mt-7 grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-4">
-                {meta.map((m) => (
-                  <div key={m.label}>
-                    <dt>
-                      <Eyebrow>{m.label}</Eyebrow>
-                    </dt>
-                    <dd className="mt-3 space-y-1 text-[0.95rem] leading-[1.45] text-ink-soft">
-                      {m.values.map((v) => (
-                        <div key={v}>{v}</div>
-                      ))}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+                <dl className="mt-7 grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-4">
+                  {meta.map((m) => (
+                    <div key={m.label}>
+                      <dt>
+                        <Eyebrow>{m.label}</Eyebrow>
+                      </dt>
+                      <dd className="mt-3 space-y-1 text-[0.95rem] leading-[1.45] text-ink-soft">
+                        {m.values.map((v) => (
+                          <div key={v}>{v}</div>
+                        ))}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            )}
           </header>
 
           {children}

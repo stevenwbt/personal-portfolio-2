@@ -386,3 +386,102 @@ html[data-intro] [data-intro-hide] {
      on both directions the page fades *out* at load, which reads as a flash. */
   transition: none !important;
 }
+
+/* ── Split-flap board (SplitFlap.jsx) ─────────────────────────────── */
+
+.flap-row {
+  display: inline-flex;
+  gap: 0.06em;
+  vertical-align: top;
+  /* Shrinks the whole board on narrow screens so the longest phrase fits. */
+  font-size: min(1em, calc((100vw - 40px) / 16));
+}
+.flap-tile {
+  position: relative;
+  width: 0.7em;
+  height: 1.05em;
+  perspective: 3em;
+}
+.flap-half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  background: #1f1f1f;
+  backface-visibility: hidden;
+}
+.flap-top {
+  top: 0;
+  border-radius: 0.09em 0.09em 0 0;
+  background: #262626;
+  transform-origin: 50% 100%;
+}
+.flap-bottom {
+  bottom: 0;
+  border-radius: 0 0 0.09em 0.09em;
+  transform-origin: 50% 0%;
+  /* The hinge: a dark seam across the middle of the tile. */
+  border-top: 1px solid #0a0a0a;
+}
+.flap-fold {
+  z-index: 1;
+}
+.flap-glyph {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 200%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.6em;
+  font-weight: 500;
+  color: #f4f4f4;
+}
+.flap-top .flap-glyph {
+  top: 0;
+}
+.flap-bottom .flap-glyph {
+  top: -100%;
+}
+
+/*
+  Paper grain for the new homepage's background: fractal noise from an inline
+  SVG, tiled, at a low opacity over white. Greyscale, so it never tints the
+  page.
+*/
+.bg-noise {
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* Same grain, fainter: for surfaces that sit on .bg-noise and should read lighter. */
+.bg-noise-soft {
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.1'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+
+/*
+  GlowBackground's blobs wandering around the card. Each blob runs this at
+  its own speed and offset, so the wash keeps shifting rather than pulsing.
+*/
+@keyframes glow-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(18%, 12%) scale(1.12);
+  }
+  50% {
+    transform: translate(-6%, 22%) scale(0.92);
+  }
+  75% {
+    transform: translate(-16%, -8%) scale(1.08);
+  }
+}

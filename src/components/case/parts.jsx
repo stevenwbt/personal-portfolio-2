@@ -81,3 +81,17 @@ export const Callout = ({ label, children, accent = false }) => (
     {children}
   </div>
 )
+
+/* One row of a competitive table. Ours carries the accent so the argument
+   reads down the column rather than needing a caption. */
+export const LandscapeRow = ({ row }) => (
+  <div
+    className={`grid grid-cols-1 gap-1 border-t py-3 sm:grid-cols-[minmax(0,10rem)_minmax(0,14rem)_minmax(0,1fr)] sm:gap-6 ${
+      row.ours ? 'border-accent' : 'border-ink/12'
+    }`}
+  >
+    <p className="text-[0.98rem] text-ink">{row.product}</p>
+    <p className={`text-[0.95rem] ${row.ours ? 'text-accent' : 'text-ink-soft'}`}>{row.gravity}</p>
+    <p className="text-[0.95rem] text-ink-soft">{row.means}</p>
+  </div>
+)
