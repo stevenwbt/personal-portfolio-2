@@ -36,17 +36,17 @@ export const PROBLEM_STATS = [
 export const PIPELINE_STAGES = [
   {
     title: 'Vanir Parser',
-    body: 'Parses Vanir reports into structured format for pipeline processing.',
+    body: 'Turns Vanir reports into structured data the pipeline can work with.',
   },
   {
     title: 'Patch Adopter',
-    body: 'Applies upstream diffs to downstream Android codebases for all vulnerabilities.',
+    body: 'Applies the upstream diff for each vulnerability to the downstream Android codebases.',
   },
   {
     title: 'LLM',
-    body: 'Fixes failed patches using code context and iterative refinement with agentic workflows.',
+    body: 'When a patch fails, the model reads the surrounding code and keeps refining its fix through an agentic workflow.',
   },
-  { title: 'Validation', body: 'Checks patch correctness via automated build and test.' },
+  { title: 'Validation', body: 'Builds and tests the result to check the patch is correct.' },
 ]
 
 /* Spans of a ten-column grid: the first row stops short, the second fills. */
@@ -70,7 +70,7 @@ export const PRINCIPLES = [
   {
     n: '02',
     title: 'Familiar workflow',
-    body: 'The stepper mirrored the mental model engineers already had for patch porting, a structured version of their existing process, not a new one to learn.',
+    body: 'The stepper followed the steps engineers already took when porting a patch by hand, so there was nothing new to learn.',
   },
   {
     n: '03',
@@ -88,6 +88,6 @@ export const PIVOT = [
   {
     label: 'What shipped',
     title: 'A CLI',
-    body: 'Same pipeline, same transparency, inside the environment they already trusted. The friction disappeared.',
+    body: 'Same pipeline and the same transparency, inside the terminal they already worked in. That friction went away.',
   },
 ]

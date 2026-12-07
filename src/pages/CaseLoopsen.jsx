@@ -372,14 +372,17 @@ export default function CaseLoopsen() {
 
       {/* ── Designing the AI ── */}
       <section id="ai" className="case-section scroll-mt-32">
-        <Intro label="Designing the AI" title="Designing how AI behaves, not just how it looks.">
-          Beyond designing the interface, I defined how Claude should interpret people’s thoughts,
-          make suggestions, and recognize when not to act.
+        <Intro
+          label="Designing the AI"
+          title="Deciding what the AI should do, and when to stay quiet."
+        >
+          Besides the screens, I wrote the rules Claude follows when it reads a ramble. A lot of
+          them are about when it shouldn’t act.
         </Intro>
         <Rules />
         <p className={LEAD}>
-          I structured the AI’s output to map directly to the review cards, keeping its responses
-          consistent with the intended user experience.
+          I shaped Claude’s output to match the review cards, so whatever it sends back already fits
+          the screen.
         </p>
         <p aria-hidden="true" className="text-center text-[1.5rem] leading-none text-ink">
           &darr;
@@ -387,12 +390,12 @@ export default function CaseLoopsen() {
 
         <Eyebrow className="mt-[40px]!">How I checked it</Eyebrow>
         <Body>
-          I wrote 15 situations a real user might ramble about, each with the answer a good design
-          would give. Examples include two similar loops (“Team offsite slides” and “Prototype
-          presentation” when someone says “I need to update the slides tomorrow”), a feelings-only
-          ramble, and a misheard word. I ran each one three times, since the AI doesn’t answer the
-          same way every time.
+          I wrote 15 situations a real person might ramble about, each with the answer a good design
+          would give. A few examples: two loops that sound alike (“Team offsite slides” and
+          “Prototype presentation” when someone says “I need to update the slides tomorrow”), a
+          ramble that’s only feelings, and a misheard word.
         </Body>
+        <Body>I ran each one three times, because the AI doesn’t answer the same way twice.</Body>
         <Table {...EVAL_ROUNDS} template="minmax(0,7rem) minmax(0,1fr) minmax(0,1fr)" />
         <Body>
           The number I cared most about stayed at zero the whole time: wrong merges. A missed match
@@ -412,8 +415,7 @@ export default function CaseLoopsen() {
         <Eyebrow>Building It</Eyebrow>
         <H2>Static frames can’t show what the AI really does.</H2>
         <Body>
-          I built Loopsen as a working app so I could see what the AI really does with messy, real
-          rambles.
+          So I built Loopsen as a working app and watched what the AI did with real, messy rambles.
         </Body>
 
         <div className="case-block grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -448,11 +450,8 @@ export default function CaseLoopsen() {
       {/* ── Testing ── */}
       <section id="testing" className="case-section scroll-mt-32">
         <Eyebrow>Testing</Eyebrow>
-        <H2>Real rambles, real AI, ten testers.</H2>
-        <Body>
-          I put the live app in front of 10 testers and had them ramble about their own day.
-          Watching real rambles hit the real AI showed me things the Figma prototype couldn’t.
-        </Body>
+        <H2>Real rambles showed me things the Figma prototype couldn’t.</H2>
+        <Body>I gave the live app to 10 testers and asked them to ramble about their own day.</Body>
 
         <Table {...TESTING} template="minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)" />
       </section>
@@ -460,7 +459,7 @@ export default function CaseLoopsen() {
       {/* ── Outcomes ── */}
       <section id="outcomes" className="case-section scroll-mt-32">
         <Eyebrow>Outcomes</Eyebrow>
-        <H2>A live app, a clean test set, and two new directions.</H2>
+        <H2>A working app, and two directions I didn’t plan for.</H2>
 
         <div className="case-block grid grid-cols-1 gap-6 sm:grid-cols-3">
           {OUTCOMES.map((o) => (

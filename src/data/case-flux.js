@@ -29,51 +29,63 @@ export const FRICTIONS = [
   {
     n: '01',
     title: 'Scattered comms = mental fatigue',
-    body: 'Juggling multiple platforms for chat, meetings, and task updates drains focus and increases the risk of missing key information.',
+    body: 'Juggling separate platforms for chat, meetings and task updates drains focus and makes it easy to miss something important.',
   },
   {
     n: '02',
     title: 'Timezones = constant friction',
-    body: 'Scheduling across time zones creates delays and misunderstandings, often leading to missed updates or late responses.',
+    body: 'Scheduling across time zones causes delays and misunderstandings, and updates get missed or answered late.',
   },
   {
     n: '03',
     title: 'Threads get long = threads get lost',
-    body: 'In most tools, threaded discussions grow unwieldy over time, making it difficult to trace decisions, find context, or onboard new collaborators.',
+    body: 'In most tools, threads get unwieldy over time. It gets hard to trace decisions, find context, or bring someone new up to speed.',
   },
   {
     n: '04',
     title: 'AI, if transparent = useful',
-    body: 'Users wanted features like summarization or task extraction, but were cautious about automation that felt opaque or uncontrollable.',
+    body: 'People wanted summaries and task extraction, but were wary of automation they couldn’t see into or control.',
   },
 ]
 
 export const VALUES = [
-  { n: 'Value 01', title: 'Clarity', body: 'Cut through scattered tools and noise. Surface what matters first.' },
-  { n: 'Value 02', title: 'Connection', body: 'Make async feel human across time zones, threads, and screens.' },
-  { n: 'Value 03', title: 'Control', body: 'Keep the human in the loop. AI assists; people decide.' },
+  {
+    n: 'Value 01',
+    title: 'Clarity',
+    body: 'Cut through scattered tools and noise. Surface what matters first.',
+  },
+  {
+    n: 'Value 02',
+    title: 'Connection',
+    body: 'Make async feel human across time zones, threads, and screens.',
+  },
+  {
+    n: 'Value 03',
+    title: 'Control',
+    body: 'Keep the human in the loop. AI assists; people decide.',
+  },
 ]
 
 export const PAGES = [
   {
     n: '01',
     title: 'Dashboard',
-    body: 'Central hub surfacing key activity across channels, meetings, and notes.',
+    body: 'The home base, showing what’s happening across channels, meetings and notes.',
   },
   {
     n: '02',
     title: 'Channels',
-    body: 'Deep async communication via threaded discussions, tagging, and filtering.',
+    body: 'Async conversations, with threads, tags and filters.',
   },
   {
     n: '03',
     title: 'Meetings',
-    body: 'Scheduling, participation management, and post-call summarization.',
+    body: 'Scheduling, who’s attending, and a summary after the call.',
   },
   {
     n: '04',
     title: 'Notes',
-    body: 'Consolidate meeting outcomes with linked threads and actionable insights.',
+    body: 'Meeting outcomes in one place, linked to their threads and action items.',
   },
 ]
 
@@ -83,42 +95,42 @@ export const FEATURES = [
     n: '01',
     area: 'AI-summarized thread',
     title: 'Show summary, in one tap.',
-    body: 'When a discussion becomes lengthy or complex, users tap "Show Summary" to instantly surface a concise recap of the key points, without losing the underlying thread.',
+    body: 'When a discussion gets long, tap “Show Summary” for a short recap of the key points. The full thread stays right where it was.',
     clip: f1,
   },
   {
     n: '02',
     area: 'Update thread status',
     title: 'Move work forward without writing a recap.',
-    body: 'Set thread status: Open, In review, Resolved, so collaborators see the state of a conversation at a glance, no scroll-back required.',
+    body: 'Set a thread’s status (Open, In review, Resolved) so everyone can see where a conversation stands without scrolling back.',
     clip: f2,
   },
   {
     n: '03',
     area: 'Contextual note sharing',
     title: 'Quote the doc, not your memory of it.',
-    body: 'Highlight content from docs or notes and share it in chat as a clickable reference, keeping discussions traceable and source-linked.',
+    body: 'Highlight something in a doc or note and share it in chat as a clickable reference, so the discussion always links back to the source.',
     clip: f3,
   },
   {
     n: '04',
     area: 'Timezone hover',
-    title: 'Your teammate’s timezone to your timezone.',
-    body: 'Shows a teammate’s local time on hover, making cross-timezone coordination effortless and unobtrusive.',
+    title: 'See their time without doing the math.',
+    body: 'Hover over a teammate to see their local time. No converting in your head.',
     clip: f4,
   },
   {
     n: '05',
     area: 'Sync to thread',
-    title: 'Centralize the conversation, keep the context.',
-    body: 'Bring specific chat messages into a thread so teams can centralize discussion history. Context isn’t lost across channels.',
+    title: 'Pull scattered messages into one thread.',
+    body: 'Bring specific chat messages into a thread, so the history lives in one place and context doesn’t get lost across channels.',
     clip: f5,
   },
   {
     n: '06',
     area: 'Meetings to notes',
-    title: 'Capture the call without losing your voice.',
-    body: 'Captures meeting discussions into linked, summarized notes with key points and action items, so the record stays close to the conversation.',
+    title: 'Turn the call into notes you’ll actually use.',
+    body: 'The meeting becomes linked, summarized notes with key points and action items, so the record stays close to the conversation.',
     clip: f6,
   },
 ]

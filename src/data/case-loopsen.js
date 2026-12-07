@@ -192,7 +192,7 @@ export const AI_RULES = [
   },
   {
     wanted: 'Related to-dos stay together',
-    told: 'A small to-do about a loop goes inside it, if related. Errands stay as side-notes.',
+    told: 'A small to-do that belongs to a loop goes inside it. Errands stay as side notes.',
   },
   {
     wanted: 'Stick to what they said',
@@ -211,7 +211,7 @@ export const EVAL_ROUNDS = {
     ],
     [
       'Fix 2',
-      'Speech-to-text misinterpreted some words. I added a rule for obvious mishearings, then added 3 scenarios.',
+      'Speech-to-text misheard some words. I added a rule for obvious mishearings and 3 new scenarios to test it.',
       '15/15 scenarios passed.\n→ 3 runs',
     ],
   ],
@@ -229,9 +229,9 @@ export const STACK = [
 ]
 
 export const BUILD_CHANGES = [
-  'The live transcript now stays near the bottom and grows upward, so your newest words sit near your thumb.',
+  'The live transcript now stays near the bottom and grows upward, so your newest words are close to your thumb.',
   'The Saved screen card now matches the Home card, so a loop looks the same everywhere.',
-  'Closing a loop became a toggle under the loop name, with no description needed.',
+  'Closing a loop became a toggle under its name. You don’t have to write anything to close it.',
 ]
 
 // TODO(Steven): the App Store row needs "[What you did or plan to do]", and
@@ -351,6 +351,6 @@ export const NEXT = [
   },
   {
     title: 'Ship to TestFlight',
-    body: 'So testers can use it on their own phones for a week, then measure whether people come back on their pick-up days.',
+    body: 'Let testers use it on their own phones for a week, and see whether they come back on their pick-up days.',
   },
 ]

@@ -86,13 +86,13 @@ export default function CaseAccordant() {
         <H2>A decision-support layer for design systems.</H2>
         <Body>
           Accordant is a speculative product that sits between a design system and the designers who
-          actually use it. It doesn&rsquo;t help author components or govern a library — it helps
-          designers find the right component, understand it, and compare it against near-alternatives
-          at the moment of choice.
+          use it. It doesn&rsquo;t author components or govern a library. It helps designers find
+          the right component, understand it, and compare it with ones that look almost the same,
+          right when they&rsquo;re choosing.
         </Body>
         <Body>
-          The project spans concept, information architecture, and UI design, built around a
-          fictional enterprise company called Stex with two active design systems.
+          I worked on the concept, information architecture and UI design, set inside a fictional
+          enterprise company called Stex with two active design systems.
         </Body>
       </section>
 
@@ -101,16 +101,17 @@ export default function CaseAccordant() {
         <Eyebrow>Problem</Eyebrow>
         <H2>Access is not the same as understanding.</H2>
         <Body>
-          Designers may have access to a Figma library and a documentation site, yet still struggle
-          to answer the simplest question of all: which component should I use here? They fall back
-          on memory, scattered docs, or team knowledge. The gap is not access. It&rsquo;s informed
-          access.
+          Designers can have a Figma library and a documentation site and still get stuck on the
+          simplest question: which component should I use here? So they fall back on memory,
+          scattered docs, or asking a teammate.
         </Body>
         <Body>
-          Most of the time, choosing is automatic — components fall into place from memory. But
+          Most of the time, choosing is automatic. Components fall into place from memory. But
           almost every designer hits moments where they need to check, and every check means leaving
-          Figma, searching, reading, switching back, searching the library. Repeated across a
-          project, that becomes a tax on flow. Multiplied across a team, it becomes a tax on the
+          Figma, searching, reading, switching back, and searching the library.
+        </Body>
+        <Body>
+          Across a project, that adds up to a tax on flow. Across a team, it becomes a tax on the
           system itself.
         </Body>
 
@@ -135,14 +136,13 @@ export default function CaseAccordant() {
             </div>
           ))}
         </div>
-
       </section>
 
       <section className="case-section">
         <H2>What designers actually struggle with.</H2>
         <Body>
           I coded 14 practitioner accounts published between 2023 and 2026 using inductive thematic
-          coding (Braun &amp; Clarke). Eight recurring themes emerged.
+          coding (Braun &amp; Clarke). Eight themes kept coming up.
         </Body>
 
         {/* Rows step inward and the numbers switch sides, so the grid reads as
@@ -176,14 +176,13 @@ export default function CaseAccordant() {
             </div>
           ))}
         </div>
-
       </section>
 
       <section className="case-section">
         <H2>
           Most tools document and govern.
           <br />
-          None help decide between near-alternatives at the moment of choice.
+          None help you choose between two similar components.
         </H2>
 
         <div className="case-block grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -223,8 +222,8 @@ export default function CaseAccordant() {
 
         <Rule>
           <Body>
-            Comparison is the missing primary view. Every platform sells to DS teams, but none is
-            built for the consumer of a design system.
+            No one makes comparison the main view. Every platform sells to design system teams, and
+            none is built for the designers who actually use the system.
           </Body>
         </Rule>
       </section>
@@ -247,14 +246,13 @@ export default function CaseAccordant() {
             </div>
           ))}
         </dl>
-
       </section>
 
       <section className="case-section">
         <H2>One product, two surfaces.</H2>
         <Body>
-          The browser supports depth, documentation, and onboarding. The plugin supports in-context
-          action.
+          The browser is for depth, documentation and onboarding. The plugin is for quick actions
+          inside Figma.
         </Body>
 
         <div className="case-block grid grid-cols-1 gap-6 sm:grid-cols-2">
@@ -290,7 +288,6 @@ export default function CaseAccordant() {
             </div>
           ))}
         </div>
-
       </section>
 
       <section className="case-section">
@@ -312,15 +309,14 @@ export default function CaseAccordant() {
             Search &rarr; Understand &rarr; Compare &rarr; Choose &rarr; Insert
           </p>
         </Rule>
-
       </section>
 
       <section id="how-it-works" className="case-section scroll-mt-32">
         <Eyebrow>How It Works</Eyebrow>
-        <H2>Two surfaces. Four areas. One decision flow.</H2>
+        <H2>A walkthrough inside Stex.</H2>
         <Body>
-          The walkthrough below is set inside Stex, a fictional enterprise stack used as a working
-          context for the prototype.
+          The walkthrough below is set inside Stex, a fictional enterprise company I used as a
+          working context for the prototype.
         </Body>
 
         <Figure src={IMAGES.stex} alt="Stex, the fictional enterprise stack" />
@@ -330,14 +326,13 @@ export default function CaseAccordant() {
             <Arrow key={f}>{f}</Arrow>
           ))}
         </ul>
-
       </section>
 
       <section className="case-section">
         <H2>Two ways to get started.</H2>
         <Body>
-          Whether your design system is documented or just lived-in, Accordant meets you where you
-          are.
+          It works whether your design system is fully documented or mostly lives in people&rsquo;s
+          heads.
         </Body>
 
         <div className="case-block grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -357,7 +352,6 @@ export default function CaseAccordant() {
           <Eyebrow>Both paths</Eyebrow>
           <p className="mt-2 font-serif text-[1.25rem]">Designers sign in to the plugin once.</p>
         </div>
-
       </section>
 
       <section className="case-section">
@@ -397,19 +391,23 @@ export default function CaseAccordant() {
         <Eyebrow>Reflection</Eyebrow>
         <H2>The library isn&rsquo;t the product. The decision is.</H2>
         <Body>
-          Designers don&rsquo;t lack access. They lack a structural surface for the decision
-          they&rsquo;re already making. Accordant treats comparison as the primary view, not an
-          afterthought, and meets the work where it actually happens: inside Figma.
+          Designers already have access. What they don&rsquo;t have is a place to make the decision
+          they&rsquo;re already making. Accordant makes comparison the main view and shows up where
+          the work happens, inside Figma.
         </Body>
         <Body>
           If Figma libraries make components accessible, Accordant&rsquo;s job is to make them
-          understandable — and to teach by use, not by document.
+          understandable, and to teach through use instead of documents.
         </Body>
 
         <Figure src={IMAGES.nextSteps} alt="Next steps for Accordant" className="rounded-lg" />
 
         <div className="case-block">
-          <Clip src={CLIPS.future.src} ratio={CLIPS.future.ratio} label="Where Accordant goes next" />
+          <Clip
+            src={CLIPS.future.src}
+            ratio={CLIPS.future.ratio}
+            label="Where Accordant goes next"
+          />
         </div>
       </section>
     </CaseLayout>

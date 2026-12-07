@@ -18,33 +18,30 @@ export default function CaseFlux() {
         <Eyebrow>Overview</Eyebrow>
         <H2>A unified platform for distributed teams.</H2>
         <Body>
-          FLUX is a personal project exploring what a human-centered productivity platform could
-          look like for remote teams: one that brings together communication, scheduling, and task
-          tracking without the noise that most async tools accumulate.
+          FLUX is a personal project. I wanted to see what a productivity platform for remote teams
+          could look like if it brought communication, scheduling and task tracking together,
+          without the noise most async tools pile up.
         </Body>
         <Body>
-          The project spans user research, information architecture, and UI design, built around the
-          core tension between staying connected and staying focused across timezones.
+          It covers user research, information architecture and UI design, all built around one
+          tension: staying connected while staying focused across time zones.
         </Body>
       </section>
 
       {/* ── Problem ── */}
       <section id="problem" className="case-section scroll-mt-32">
         <Eyebrow>Problem</Eyebrow>
-        <H2>
-          As remote work became the norm, every tool got louder and the work got quieter.
-        </H2>
+        <H2>Remote work brought more tools, and more places for things to get lost.</H2>
         <Body>
-          Distributed teams shared a common set of problems: scattered communications, timezone
-          confusion, fragmented tools, and inconsistent documentation. Project updates were lost
-          across multiple platforms, important context buried in long chat logs, and scheduling
-          meetings across time zones often led to miscommunication.
+          Distributed teams kept running into the same problems. Updates were spread across
+          platforms, important context got buried in long chat logs, and scheduling across time
+          zones led to miscommunication.
         </Body>
 
         <Callout label="The brief">
           <Body>
-            Design a unified, human-centered platform that could bring clarity, connection, and
-            control back to remote workflows, without overwhelming users with complexity.
+            Design one platform that helps remote teams feel clear, connected and in control,
+            without piling on complexity.
           </Body>
         </Callout>
       </section>
@@ -54,8 +51,8 @@ export default function CaseFlux() {
         <Eyebrow>Research</Eyebrow>
         <H2>Eight remote professionals. Four recurring frictions.</H2>
         <Body>
-          I interviewed eight remote professionals across product, design, marketing, and
-          engineering. Several core themes emerged.
+          I interviewed eight remote professionals across product, design, marketing and
+          engineering. Four themes kept coming up.
         </Body>
 
         <dl className="case-block grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -70,11 +67,9 @@ export default function CaseFlux() {
       <section className="case-section">
         <H2>Slack, Notion, Teams. None do all three.</H2>
         <Body>
-          A review of existing tools revealed a clear gap in solutions that effectively balance
-          asynchronous clarity, human connection, and centralized control, especially for
-          distributed teams. Slack, Notion, and Teams each address parts of the remote workflow, but
-          none offer a seamless experience across communication, task management, and timezone
-          coordination.
+          Slack, Notion and Teams each cover part of the remote workflow. None of them handle
+          communication, task management and time zone coordination together, so distributed teams
+          end up switching between tools.
         </Body>
 
         {/*
@@ -94,9 +89,8 @@ export default function CaseFlux() {
         </div>
 
         <Body>
-          FLUX is uniquely positioned to fill this gap by integrating Smart Threads, Timezone
-          Awareness, and a built-in calling and support system, delivering on the core values of
-          clarity, connection, and control.
+          FLUX puts Smart Threads, time zone awareness, and built-in calling and support in one
+          place, designed around three values.
         </Body>
 
         <dl className="case-block grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -113,9 +107,7 @@ export default function CaseFlux() {
         <Eyebrow>Design Process</Eyebrow>
         <H2>Four pages, one async-first rhythm.</H2>
         <Body>
-          FLUX is organized around four main pages. Each section branches into key features that
-          support remote teams in managing async clarity, centralized control, and meaningful
-          collaboration.
+          FLUX is built around four main pages. Each one branches into its own set of features.
         </Body>
 
         <dl className="case-block grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -152,20 +144,23 @@ export default function CaseFlux() {
       {/* ── Reflection ── */}
       <section id="reflection" className="case-section scroll-mt-32">
         <Eyebrow>Reflection</Eyebrow>
-        <H2>Async work isn&rsquo;t just productive. It&rsquo;s emotional.</H2>
+        <H2>Even async teams need to feel connected.</H2>
         <Body>
-          FLUX was deeply personal, built from my own experience working remotely during my second
-          internship. I realized how often things get lost across tools, time zones, and threads.
+          FLUX was personal. It came from working remotely during my second internship, where I saw
+          how often things got lost across tools, time zones and threads.
         </Body>
         <Body>
-          Through this project I learned to design for asynchronous team dynamics, prioritize
-          clarity and focus, and balance AI support with human control.
+          I learned a lot about designing for async teams, and about where AI should help and where
+          people should stay in control.
         </Body>
         <Body>
-          A professor I tested with suggested incorporating team &ldquo;pulse&rdquo; features — a
-          reminder that even in async environments, emotional insight and alignment matter just as
-          much as productivity. The next iteration of FLUX would lean further into that signal: not
-          more tools, but more care embedded in the ones that already exist.
+          A professor I tested with suggested adding team &ldquo;pulse&rdquo; features. It was a
+          good reminder that even in async teams, how people feel and whether they&rsquo;re aligned
+          matters as much as getting things done.
+        </Body>
+        <Body>
+          If I took FLUX further, I&rsquo;d lean into that. Fewer new tools, more care in the ones
+          people already use.
         </Body>
       </section>
     </CaseLayout>

@@ -38,26 +38,27 @@ export default function CaseGoogle() {
           className="rounded-xl"
         />
         <Eyebrow>Overview</Eyebrow>
-          <H2>Automating Android security patch porting with LLMs.</H2>
-          <Body>
-            Google Android Security is a capstone project developed in partnership with Google,
-            addressing the time-intensive and error-prone process of backporting security
-            patches across the Android ecosystem. The system uses LLMs and agentic workflows to
-          automate what engineers previously resolved by hand.
+        <H2>Automating Android security patch porting with LLMs.</H2>
+        <Body>
+          A capstone project with Google. Backporting security patches across Android is slow and
+          easy to get wrong, so we built a system that uses LLMs and agentic workflows to handle the
+          parts engineers used to fix by hand.
         </Body>
       </section>
 
       {/* ── Problem ── */}
       <section id="problem" className="case-section scroll-mt-32">
         <Eyebrow>Problem</Eyebrow>
-        <H2>Security patch backporting is slow, manual, and inconsistent.</H2>
+        <H2>Porting one security patch to every Android branch takes a lot of hand work.</H2>
         <Body>
-          In the Android ecosystem, security patches developed upstream must be ported to dozens
-          of downstream branches maintained by OEM partners. Tools like git cherry-pick handle
-          simple cases, but many patches require manual resolution due to structural or API
-          differences, a process that averages 30 minutes per vulnerability. That effort slows
-          deployment, risks inconsistent coverage across devices, and compounds across every OEM
-          partner at scale.
+          Security patches are written upstream, then ported to dozens of downstream branches that
+          OEM partners maintain. git cherry-pick handles the simple cases, but many patches don’t
+          apply cleanly because of structural or API differences. Fixing each one by hand takes
+          about 30 minutes.
+        </Body>
+        <Body>
+          That slows releases down and leaves coverage uneven across devices, and it adds up with
+          every OEM partner.
         </Body>
 
         <dl className="case-block grid grid-cols-1 gap-8 sm:grid-cols-3">
@@ -76,11 +77,10 @@ export default function CaseGoogle() {
 
       {/* ── Pipeline ── */}
       <section className="case-section">
-        <H2>A four-stage automated pipeline.</H2>
+        <H2>Four stages, so engineers get a patch instead of a conflict.</H2>
         <Body>
-          The pipeline ingests Vanir vulnerability reports and runs them through a sequential
-          pipeline: parsing, applying, fixing, and validating, so engineers receive a
-          ready-to-merge patch rather than a conflict to resolve by hand.
+          The pipeline takes Vanir vulnerability reports and runs each one through four steps:
+          parse, apply, fix, and validate. What engineers get back is a patch that’s ready to merge.
         </Body>
 
         <MotionFigure
@@ -106,8 +106,8 @@ export default function CaseGoogle() {
       <section className="case-section">
         <H2>Tested across 128 downstream versions.</H2>
         <Body>
-          Evaluated against 262 merge conflicts using a multi-dimensional metrics suite,
-          measuring patch quality and similarity to ground-truth human-resolved patches.
+          We ran it on 262 merge conflicts and compared each result with the patch a human had
+          written for the same conflict, using the metrics below.
         </Body>
 
         {/* Alternating widths, the way the comp staggers them. */}
@@ -146,11 +146,7 @@ export default function CaseGoogle() {
       {/* ── Design process ── */}
       <section id="design-process" className="case-section scroll-mt-32">
         <Eyebrow>Design Process</Eyebrow>
-        <H2>Translating workflow into GUI.</H2>
-        <Body>
-          Evaluated against 262 merge conflicts using a multi-dimensional metrics suite,
-          measuring patch quality and similarity to ground-truth human-resolved patches.
-        </Body>
+        <H2>Mapping the workflow before drawing any screens.</H2>
 
         <Figure
           src={IMAGES.workflow}
@@ -159,15 +155,14 @@ export default function CaseGoogle() {
         />
 
         <Body>
-          Before designing any screens, I mapped the full workflow as ten distinct stages, from
-          vulnerability ingestion through to patch validation. Laying them out sequentially made
-          visible what the system was actually doing at each step, and where decisions were made
-          by rules versus by the model.
+          Before designing anything, I mapped the whole workflow as ten stages, from taking in a
+          vulnerability to validating the patch. Laying them out in order showed what the system
+          actually did at each step, and which decisions came from rules and which came from the
+          model.
         </Body>
         <Body>
-          Translating that into the GUI meant treating each stage as its own card in a stepper:
-          scoped, legible, and unambiguous about what action, if any, the engineer needed to
-          take.
+          In the GUI, each stage became its own card in a stepper. Every card made it clear whether
+          the engineer needed to do anything at that step.
         </Body>
 
         <div className="case-block flex flex-col gap-3 rounded-lg border border-ink/15 px-5 py-4 sm:flex-row sm:items-center sm:gap-8">
@@ -202,11 +197,10 @@ export default function CaseGoogle() {
 
       {/* ── The pivot ── */}
       <section className="case-section">
-        <H2>Tested against three principles, then pivoted.</H2>
+        <H2>The GUI did its job. It was just in the wrong place.</H2>
         <Body>
-          We ran usability sessions with Android security engineers, evaluating the GUI against
-          the three principles that guided every screen. The sessions confirmed what the design
-          was doing right, and surfaced a more fundamental problem with the medium itself.
+          We ran usability sessions with Android security engineers and checked the GUI against
+          those three principles. It held up. The bigger problem was that it was a GUI at all.
         </Body>
 
         <div className="case-block grid grid-cols-1 items-center gap-4 sm:grid-cols-[1fr_auto_1fr]">
@@ -229,9 +223,9 @@ export default function CaseGoogle() {
 
         <Callout label="The pivot" accent>
           <Body>
-            Engineers who tested the tool lived in their terminal. Switching into a GUI
-            interrupted that flow, no matter how well-designed. We rebuilt the interface as a
-            CLI, and the tool finally felt like it belonged in their workflow.
+            The engineers we tested with live in their terminal. Switching to a GUI broke their
+            flow, however well it was designed. So we rebuilt the interface as a CLI, and it finally
+            fit the way they work.
           </Body>
         </Callout>
       </section>
@@ -239,47 +233,45 @@ export default function CaseGoogle() {
       {/* ── Reflection ── */}
       <section id="reflection" className="case-section scroll-mt-32">
         <Eyebrow>Reflection</Eyebrow>
-        <H2>Good design is meeting people inside the workflows they already trust.</H2>
+        <H2>The best interface was the one they already had open.</H2>
         <Body>
-          When I first took this role, I was genuinely excited because this would be the first
-          time I&rsquo;d work on the technical side of a project. I got to explore LLM prompting,
-          feed context into the model to shape desired outputs for our AI tooling, and contribute
-          to designing our evaluation metrics. Working closely with the same technology I&rsquo;d
-          been using every day, but now from the inside, was fascinating.
+          This was my first time working on the technical side of a project, and I was excited about
+          it. I wrote LLM prompts, shaped the context we fed the model, and helped design our
+          evaluation metrics. Seeing the technology I use every day from the inside was fascinating.
         </Body>
         <Body>
-          Early on, I designed a graphical user interface for our end users (Android security
-          engineers), assuming a visual tool would make patch porting more approachable. But
-          after gathering feedback, we pivoted to a command-line interface, because that was the
-          environment they already lived in. Learning to build a CLI was a technical lift, but
-          the bigger lesson was about design itself: good design isn&rsquo;t about introducing
-          something better in the abstract; it&rsquo;s about meeting people inside the workflows
-          they already trust. A polished GUI that pulls an engineer out of their terminal creates
-          friction, no matter how well-crafted it looks.
+          Early on, I designed a GUI for Android security engineers, assuming a visual tool would
+          make patch porting easier to approach. Their feedback moved us to a command-line
+          interface, because that’s where they already worked.
         </Body>
         <Body>
-          This reframed how I think about AI tooling more broadly. When the underlying system is
-          a black box, like an LLM making patch decisions, familiarity in the surrounding
-          interface becomes a form of transparency. Engineers could read our tool&rsquo;s output,
-          trace its reasoning, and intervene in the same environment where they&rsquo;d normally
-          review a diff. The CLI didn&rsquo;t just match their habits; it made the AI feel
-          legible, like another tool in their pipeline rather than a separate system asking for
-          their trust.
+          Learning to build a CLI was a technical stretch. The bigger lesson was about design: a
+          polished GUI that pulls an engineer out of their terminal adds friction, however good it
+          looks.
+        </Body>
+        <Body>
+          It also changed how I think about AI tools. When the system underneath is a black box,
+          like an LLM deciding how to fix a patch, a familiar interface around it does a lot of the
+          explaining. Engineers could read the output, follow its reasoning, and step in right where
+          they’d normally review a diff.
+        </Body>
+        <Body>
+          In the terminal, the AI felt like one more tool in their pipeline, rather than a separate
+          system asking for their trust.
         </Body>
       </section>
 
       {/* ── What's next ── */}
       <section className="case-section">
-        <H2>Research paper, further development, open sourcing.</H2>
+        <H2>Next up: a research paper and an open-source release.</H2>
         <Body>
-          The team is working toward publishing a research paper on the approach and results,
-          continuing development of the pipeline, and open sourcing the tool so the broader
-          Android security community can build on it.
+          The team is writing a research paper on the approach and results. We’re also still
+          developing the pipeline, and plan to open source it so the Android security community can
+          build on it.
         </Body>
         <Body>
-          For me, it deepened where I think design sits in systems-level engineering work: how to
-          contribute meaningfully to a technically complex product without losing sight of the
-          human judgment that still matters at each step.
+          For me, it changed where I think design fits in systems-level engineering. You can shape a
+          very technical product without losing sight of the human judgment each step still needs.
         </Body>
       </section>
     </CaseLayout>

@@ -106,9 +106,9 @@ export const THEMES = [
 ]
 
 export const LEARNED = [
-  'Designers think in tasks, not names. They search by intent, “display warning”, and not “alert”.',
+  'Designers think in tasks, not names. They search for “display warning”, not “alert”.',
   'Documentation needs “when not to use” as much as “when to use.”',
-  'Decisions live between near-alternatives',
+  'The hard calls are between components that look almost the same',
   'If guidance isn’t in Figma, designers won’t reach for it',
 ]
 
@@ -192,9 +192,9 @@ export const SURFACES = [
 
 export const AREAS = [
   { n: '01', title: 'Browse', body: 'Searchable library, filter by category and intent.' },
-  { n: '02', title: 'Compare', body: 'Side-by-side view of similar or confusable patterns.' },
+  { n: '02', title: 'Compare', body: 'Patterns that are easy to mix up, side by side.' },
   { n: '03', title: 'Learn', body: 'Onboarding, principles, and curated learning paths.' },
-  { n: '04', title: 'Insights', body: 'Future: usage data and recommendation intelligence.' },
+  { n: '04', title: 'Insights', body: 'Later: usage data and smarter recommendations.' },
 ]
 
 export const STEX_FACTS = [
@@ -209,13 +209,13 @@ export const PATHS = [
     label: 'Path A',
     title: 'Connecting dots',
     lede: 'For teams with existing documentation.',
-    body: 'Connect Figma + your existing documentation. Accordant pulls components from Figma and structures your guidance against them.',
+    body: 'Connect Figma and your existing docs. Accordant pulls components from Figma and organizes your guidance around them.',
   },
   {
     label: 'Path B',
     title: 'Generating drafts',
     lede: 'For teams without formal documentation yet.',
-    body: 'Connect Figma only. Accordant generates initial drafts of intent, usage, and comparisons, then the team refines from there.',
+    body: 'Connect Figma only. Accordant drafts each component’s intent, usage and comparisons, and the team refines from there.',
   },
 ]
 
@@ -224,36 +224,36 @@ export const WALKTHROUGH = [
   {
     n: '01',
     area: 'Browse',
-    title: 'Search by intent, not just by name.',
-    body: 'A designer searching "display warning" should not need to know the word "alert" beforehand, and can learn the names after.',
+    title: 'Search for what you need, not what it’s called.',
+    body: 'A designer searching “display warning” shouldn’t need to know the word “alert” first. They can pick up the names along the way.',
     clip: 'browse',
   },
   {
     n: '02',
     area: 'Component detail',
     title: 'Guidance before misuse.',
-    body: 'Each component opens to a structured page with core guidance for everyone, every time, plus advanced guidance for deeper, contextual work.',
+    body: 'Each component opens to a structured page: core guidance everyone sees, plus advanced guidance for deeper, more specific work.',
     clip: 'detail',
   },
   {
     n: '03',
     area: 'Compare',
-    title: 'Comparison as a primary surface.',
-    body: 'Place two confusable components side-by-side and see how their intent, behavior, and rules differ — not as a footnote, but as the view itself.',
+    title: 'Put the two options side by side.',
+    body: 'Put two components that are easy to confuse next to each other and see how their intent, behavior and rules differ. The comparison is the whole view, not a footnote.',
     clip: 'compare',
   },
   {
     n: '04',
     area: 'Learn',
     title: 'Learning where the choosing happens.',
-    body: 'Onboarding paths, system principles, and curated learning sequences embedded in the same surface designers already use to choose components.',
+    body: 'Onboarding paths, system principles and learning sequences live in the same place designers already go to choose components.',
     clip: 'learn',
   },
   {
     n: '05',
     area: 'Plugin',
-    title: 'In-context action, inside Figma.',
-    body: 'Search by intent inside Figma, see recommended components ranked against your query, view quick use-case guidance, and insert the best-fit component without leaving the file.',
+    title: 'Choose and insert without leaving Figma.',
+    body: 'Search by intent inside Figma, see components ranked against your query, check quick use-case guidance, and insert the best fit right into your file.',
     clip: 'plugin',
   },
 ]

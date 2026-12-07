@@ -17,14 +17,13 @@ export default function CaseDelta() {
         <Eyebrow>Overview</Eyebrow>
         <H2>Redesigning enrollment for brokers and employers.</H2>
         <Body>
-          A UX internship at Delta Dental, redesigning the broker and employer enrollment experience
-          as the company expanded into ancillary insurance products. Growing complexity had
-          introduced redundant steps and unclear progress, making an already demanding B2B flow
-          harder to navigate.
+          A UX internship at Delta Dental. The company was expanding into ancillary insurance, and
+          the broker and employer enrollment flow hadn’t kept up. Repeated steps and unclear
+          progress made an already demanding B2B flow harder to get through.
         </Body>
         <Body>
-          I joined a cross-functional team mid-project, owning design from discovery through
-          developer handoff: research, wireframes, hi-fidelity screens, and usability testing.
+          I joined a cross-functional team mid-project and owned the design from research to
+          developer handoff, including wireframes, hi-fi screens and usability testing.
         </Body>
       </section>
 
@@ -33,14 +32,13 @@ export default function CaseDelta() {
         <Eyebrow>Problem</Eyebrow>
         <H2>A growing product line. An enrollment flow that didn&rsquo;t grow with it.</H2>
         <Body>
-          Delta Dental is expanding beyond dental into ancillary products: vision and other
-          insurance offerings. That expansion meant more products, more options, and more
-          configuration decisions layered on top of an already complex enrollment experience.
+          Delta Dental is expanding beyond dental into vision and other insurance products. Each new
+          product added more options and setup decisions to an enrollment flow that was already
+          complex.
         </Body>
         <Body>
-          Brokers and employers are the primary users responsible for enrolling groups into coverage
-          plans. As more product lines were added, the existing flow&rsquo;s redundancies became
-          harder to ignore, and harder to navigate.
+          Brokers and employers are the ones who enroll groups into coverage. With every new product
+          line, the old flow&rsquo;s repeated steps got harder to ignore.
         </Body>
 
         <dl className="case-block space-y-3">
@@ -53,8 +51,8 @@ export default function CaseDelta() {
 
         <Callout label="Design question">
           <Body>
-            How might we redesign enrollment so that brokers and employers always know where they
-            are, what comes next, and can navigate a growing product offering without confusion?
+            How might we help brokers and employers always know where they are and what comes next,
+            even as the list of products keeps growing?
           </Body>
         </Callout>
       </section>
@@ -62,10 +60,10 @@ export default function CaseDelta() {
       {/* ── Design process ── */}
       <section id="design-process" className="case-section scroll-mt-32">
         <Eyebrow>Design Process</Eyebrow>
-        <H2>Five phases from research to handoff.</H2>
+        <H2>Five phases, with some improvising along the way.</H2>
         <Body>
-          With the UX researcher on leave, the process required some improvisation, particularly
-          during discovery. Each phase built directly on the last.
+          Our UX researcher was on leave, so discovery took some improvising. Each phase built on
+          the one before it.
         </Body>
 
         <dl className="case-block space-y-3">
@@ -78,9 +76,9 @@ export default function CaseDelta() {
 
         <Callout label="The brief">
           <Body>
-            Redesign the end-to-end enrollment flow for both brokers and employers: reducing
-            redundancy, clarifying where users are in the process, and building a foundation that can
-            accommodate ancillary products without breaking the experience.
+            Redesign enrollment end to end for brokers and employers. Cut the repeated steps, make
+            it clear where people are, and leave room for ancillary products without breaking the
+            flow.
           </Body>
         </Callout>
       </section>
@@ -91,22 +89,24 @@ export default function CaseDelta() {
         <H2>A summer in Seattle.</H2>
         <Body>
           This summer I interned at Delta Dental of Washington on Triforza&rsquo;s Digital Platform
-          Team, where I led end-to-end design of the new enrollment flow for brokers and employers.
+          Team, where I led the design of the new enrollment flow for brokers and employers.
         </Body>
         <Body>
-          I started by breaking down the existing workflow to identify pain points, then
-          collaborated with the PM intern to refine our user research interviews and product
-          requirements document. From there I translated those insights into mid-fidelity and
-          high-fidelity designs, and ran usability testing to validate the direction.
+          I started by breaking down the existing workflow to find the pain points. Then I worked
+          with the PM intern to sharpen our interview questions and the product requirements doc.
+        </Body>
+        <Body>
+          From there I turned what we learned into mid-fi and hi-fi designs, and ran usability tests
+          to check the direction.
         </Body>
         <Body>
           Before taking on the enrollment flow, I worked on other projects, including refining the
           multi-factor authentication experience and the provider claims dashboard.
         </Body>
         <Body>
-          I also worked closely with engineers based in Ireland, and started a design change log so
-          teams could review updates asynchronously, on their own time. The product is currently in
-          development, and I&rsquo;ll share more once it officially ships.
+          I also worked closely with engineers in Ireland, and started a design change log so they
+          could review updates on their own time. The product is in development now, and I&rsquo;ll
+          share more once it ships.
         </Body>
 
         <Figure
@@ -117,10 +117,10 @@ export default function CaseDelta() {
 
         <Callout label="Thank you">
           <Body>
-            Grateful for this opportunity and for the chance to work alongside fellow designers, PMs,
-            engineers, and all the stakeholders who shaped this project. A special thank you to my
-            mentors, Jessie Brown (Designer) and Kimberly Lum (UX Marketing Manager). Lots of lessons
-            learned, lots of caffeine involved, and a great summer in Seattle.
+            I&rsquo;m grateful I got to work alongside designers, PMs, engineers and everyone else
+            who shaped this project. A special thank you to my mentors, Jessie Brown (Designer) and
+            Kimberly Lum (UX Marketing Manager). Lots of lessons, lots of caffeine, and a great
+            summer in Seattle.
           </Body>
         </Callout>
       </section>
