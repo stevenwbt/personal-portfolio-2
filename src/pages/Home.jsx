@@ -3,7 +3,6 @@ import About from '../components/About'
 import ChipField from '../components/ChipField'
 import Footprint from '../components/Footprint'
 import Intro from '../components/Intro'
-import LandingIntro from '../components/LandingIntro'
 import Snapshot from '../components/Snapshot'
 import Work from '../components/Work'
 import Wordmark from '../components/Wordmark'
@@ -20,9 +19,6 @@ export default function Home() {
     wordmarkShown = true
     setRevealed(true)
   }, [])
-  /* The squares sit still while the opening animation is placing them. */
-  const [introRunning, setIntroRunning] = useState(true)
-  const endIntro = useCallback(() => setIntroRunning(false), [])
 
   return (
     <main>
@@ -43,9 +39,7 @@ export default function Home() {
         </div>
 
         {/* Desktop: the squares are pickable and make a clover. */}
-        <ChipField stageRef={stageRef} onClover={reveal} idle={introRunning} />
-
-        <LandingIntro stageRef={stageRef} onFinish={endIntro} />
+        <ChipField stageRef={stageRef} onClover={reveal} />
 
         <Footprint />
       </section>

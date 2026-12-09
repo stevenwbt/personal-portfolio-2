@@ -67,7 +67,6 @@ export default function Work() {
   return (
     <section
       id="work"
-      data-intro-hide
       aria-label="Selected work"
       className="mx-auto w-full max-w-[1800px] pt-[clamp(4rem,12vw,14rem)] pb-[clamp(6rem,15vw,17rem)]"
     >

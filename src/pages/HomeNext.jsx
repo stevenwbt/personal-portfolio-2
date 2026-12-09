@@ -6,6 +6,7 @@ import SplitFlap from '../components/SplitFlap'
 import IdCollage from '../components/IdCollage'
 import SquareTrail from '../components/SquareTrail'
 import Link from '../components/Link'
+import Footer from '../components/Footer'
 import GlowBackground from '../components/GlowBackground'
 import { navigate } from '../router'
 import clover from '../assets/home2/clover.svg'
@@ -809,19 +810,7 @@ export default function HomeNext() {
           ))}
         </div>
 
-        {/* ── Sign-off ── */}
-        <div className="mt-[clamp(120px,19.6vw,280px)] max-w-[509px]">
-          <p className="text-[21px] leading-none font-medium tracking-[-0.03em] text-black">
-            Thanks for sté-ing
-          </p>
-          <p className="mt-[11px] text-[18px] leading-none tracking-[-0.03em] text-[#999]">
-            Sté is short for Steven; and a small wink at “stay.”
-            <br />
-            <br />
-            It ties together the things I’m drawn to: products worth returning to, experiences worth
-            remembering, and fragrances that linger.
-          </p>
-        </div>
+        <Footer inset />
       </section>
     </main>
   )

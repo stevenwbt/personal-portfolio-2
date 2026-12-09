@@ -336,55 +336,10 @@ body {
   }
 }
 
-/*
-  The opening doubles as a loading screen.
-
-  While `data-intro` is set, the only things on screen are the nine pieces
-  finding their places and the label they circle. Everything else — the nav,
-  the headline, the clock, the sections below — waits, then fades in together
-  once they land. The page is held still meanwhile, so there's nothing to
-  scroll into while it plays.
-*/
-/*
-  Reserve the scrollbar's space whether or not it's showing.
-
-  The loading screen locks scrolling, which takes the scrollbar away. The nav
-  is fixed across the viewport *inside* the scrollbar, and its links are
-  centred — so without this the bar widens while the intro runs and the links
-  jump left the moment the page is handed back. Browsers with overlay
-  scrollbars ignore this, having nothing to reserve.
-*/
+/* Reserve the scrollbar's space whether or not it's showing, so the fixed,
+   centred nav doesn't shift when a page is short enough to lose it. */
 html {
   scrollbar-gutter: stable;
-}
-
-html[data-intro],
-html[data-intro] body {
-  overflow: hidden;
-}
-
-nav[aria-label='Primary'],
-[data-intro-hide] {
-  transition: opacity 700ms ease 120ms;
-}
-
-/* `!important` because the nav, the headline and the clock all carry
-   `animate-rise`, and a running animation outranks a normal declaration —
-   without it they fade themselves back in over the top of the loading screen. */
-/* The nav comes back before the rest, so the photographs folding away have
-   its clover to fold into. */
-html[data-intro][data-intro-nav] nav[aria-label='Primary'] {
-  opacity: 1 !important;
-  transition: opacity 420ms ease !important;
-}
-
-html[data-intro] nav[aria-label='Primary'],
-html[data-intro] [data-intro-hide] {
-  opacity: 0 !important;
-  pointer-events: none;
-  /* Hiding is instant; only the reveal is worth animating. With a transition
-     on both directions the page fades *out* at load, which reads as a flash. */
-  transition: none !important;
 }
 
 /* ── Split-flap board (SplitFlap.jsx) ─────────────────────────────── */

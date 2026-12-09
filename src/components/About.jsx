@@ -9,7 +9,6 @@ export default function About() {
   return (
     <section
       id="about"
-      data-intro-hide
       aria-labelledby="about-heading"
       className="mx-auto w-full max-w-[1800px] px-5 sm:px-[2.2%]"
     >

@@ -383,7 +383,6 @@ export default function ChipField({ stageRef, onClover, idle = false }) {
 
   return (
     <div
-      data-intro-hide
       className="pointer-events-none absolute inset-0 z-30 hidden lg:block"
       aria-hidden="true"
     >

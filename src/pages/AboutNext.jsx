@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
+import Footer from '../components/Footer'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import portrait from '../assets/about-next/portrait-green.webp'
 import signature from '../assets/about-next/signature.png'
@@ -433,6 +434,8 @@ export default function AboutNext() {
           </div>
         </div>
       </section>
+
+      <Footer inset />
     </main>
   )
 }

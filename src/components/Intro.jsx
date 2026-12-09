@@ -1,7 +1,6 @@
 export default function Intro() {
   return (
     <div
-      data-intro-hide
       className="stage-item animate-rise relative z-20 max-w-[42rem]"
       style={{ '--top': '13%', '--left': '2.2%', '--w': '46%', '--delay': '0.15s' }}
     >
