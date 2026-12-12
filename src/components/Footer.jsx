@@ -26,10 +26,9 @@ export default function Footer({ inset = false }) {
       </h2>
 
       <p className="mt-[0.4em] max-w-[34rem] text-[clamp(0.95rem,1.05vw,1.125rem)] leading-[1.3] text-[#999]">
-        Sté is short for Steven; and a small wink at &ldquo;stay.&rdquo;
-        <br />
-        It ties together the things I make: products worth engaging with, art worth looking at,
-        and fragrances that linger.
+        Sté is short for Steven, and a little play on the word &ldquo;stay.&rdquo; I like making
+        things that stay with people, whether it&rsquo;s something they use, something they see, or
+        something they smell.
       </p>
 
       <hr className="mt-8 border-0 border-t border-ink/15" />

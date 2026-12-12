@@ -10,7 +10,7 @@ export const Eyebrow = ({ children, className = '' }) => (
 
 export const H2 = ({ children, className = '' }) => (
   <h2
-    className={`font-serif text-[clamp(1.5rem,2.3vw,2.05rem)] leading-[1.18] font-normal text-balance ${className}`}
+    className={`font-serif text-[clamp(1.5rem,2.3vw,2.05rem)] leading-[1.18] font-normal text-balance text-graphite ${className}`}
   >
     {children}
   </h2>

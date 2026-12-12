@@ -1,6 +1,6 @@
 import { Component, Suspense, lazy, useEffect, useRef, useState } from 'react'
 import stillClover from '../../assets/canvas/chrome-clover.png'
-import { nudge } from './store'
+import { announceFormed, nudge } from './store'
 
 /*
   The landing page's centrepiece: the chrome clover, live.
@@ -51,6 +51,11 @@ export default function MetallicClover({ className = '' }) {
   const [ready, setReady] = useState(false)
   const [failed, setFailed] = useState(false)
   const showStill = !canRender || failed
+
+  // No live clover coming: let the page reveal itself straight away.
+  useEffect(() => {
+    if (showStill) announceFormed()
+  }, [showStill])
   const [still] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
 
   // Visible or not: drives both the first load and the pause.

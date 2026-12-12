@@ -112,7 +112,7 @@ export default function CaseLayout({
 
             {header ?? (
               <div>
-                <h1 className="font-serif text-[clamp(2rem,3.6vw,3.2rem)] leading-[1.05] font-normal">
+                <h1 className="font-serif text-[clamp(2rem,3.6vw,3.2rem)] leading-[1.05] font-normal text-graphite">
                   {title}
                 </h1>
 

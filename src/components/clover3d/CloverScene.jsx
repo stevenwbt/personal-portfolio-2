@@ -24,7 +24,7 @@ import {
   Vector3,
 } from 'three'
 import { createCloverGeometry } from './cloverGeometry'
-import { SETTINGS, cloverStore, takeNudge } from './store'
+import { SETTINGS, announceFormed, cloverStore, takeNudge } from './store'
 import { inspectStore, useInspectMode } from '../../inspect/store'
 
 /*
@@ -45,10 +45,24 @@ import { inspectStore, useInspectMode } from '../../inspect/store'
   · Motion: everything per-frame lives in useFrame and refs, never React
     state. Drag rotates about the screen's axes (so it turns the way the hand
     moves, at any orientation) and the clover coasts to a stop on release.
+  · Intro: on load the clover arrives as its construction study (the
+    wireframe in its bounding box, as Inspect shows it) spinning about its
+    upright axis. The spin eases down to its resting angle while the chrome
+    forms over the mesh. Skipped under reduced motion.
 */
 
 const DEG = Math.PI / 180
 const MAX_DPR = 1.75
+
+/* The intro, in seconds from the first finished frame. */
+const INTRO = {
+  spin: 3.6, // how long the spin takes to ease to rest
+  turns: 2.25, // how far it spins in that time
+  formFrom: 1.5, // chrome starts forming over the mesh…
+  formTo: 3.6, // …and has fully replaced it
+  reveal: 2.9, // the page fades in around it from here
+}
+const easeOutCubic = (x) => 1 - (1 - x) ** 3
 
 /* Shared by both materials, so the wireframe deforms with the surface. */
 const makeUniforms = () => ({
@@ -253,6 +267,7 @@ function Clover({ still }) {
   const { scene, gl } = useThree()
   const inspecting = useInspectMode() === 'inspect'
 
+  const spin = useRef(null) // the intro's spin, outermost (about the screen's upright)
   const outer = useRef(null) // the user's rotation
   const inner = useRef(null) // idle drift, layered on top
   const solidMesh = useRef(null)
@@ -276,6 +291,7 @@ function Clover({ still }) {
     cursor: { x: 0, y: 0 },
     look: { x: 0, y: 0 },
     lastWrite: 0,
+    introStart: null,
   })
 
   /*
@@ -433,21 +449,35 @@ function Clover({ still }) {
     // And the studio turns a little with it, so the reflections slide.
     scene.environmentRotation.set(-m.look.y * 0.16, m.look.x * 0.42, 0)
 
+    // The intro: a spin easing to rest, and how much is still wireframe
+    // (1 = all mesh, 0 = all chrome). Its clock starts on the first frame.
+    if (m.introStart === null) m.introStart = t
+    const it = still ? Infinity : t - m.introStart
+    const spinLeft = 1 - easeOutCubic(Math.min(1, it / INTRO.spin))
+    spin.current.rotation.y = -spinLeft * INTRO.turns * Math.PI * 2
+    spin.current.scale.setScalar(1 - 0.08 * spinLeft)
+    const introWire = 1 - MathUtils.smoothstep(it, INTRO.formFrom, INTRO.formTo)
+    if (it >= INTRO.reveal) announceFormed()
+
     // Inspect: chrome ↔ the actual wireframe, with bounds and axes, as a
-    // ~250ms cross-fade.
+    // ~250ms cross-fade. The intro uses the same cross-fade, slowed down.
     m.wire = MathUtils.damp(m.wire, inspectStore.get() === 'inspect' ? 1 : 0, 12, dt)
-    solid.opacity = 1 - 0.95 * m.wire
-    wire.opacity = 0.5 * m.wire
-    helpers.boxMat.opacity = 0.9 * m.wire
-    helpers.axesMat.opacity = 0.6 * m.wire
+    const mix = Math.max(m.wire, introWire)
+    solid.opacity = 1 - 0.95 * mix
+    // The chrome's spectral edge arrives last, as the surface finishes forming.
+    uniforms.uDispersion.value = SETTINGS.dispersion * (1 - introWire)
+    wire.opacity = 0.5 * mix
+    helpers.boxMat.opacity = 0.9 * mix
+    helpers.axesMat.opacity = 0.6 * mix
     solidMesh.current.visible = solid.opacity > 0.001
     wireMesh.current.visible = wire.opacity > 0.001
-    helpers.group.visible = m.wire > 0.001
+    helpers.group.visible = mix > 0.001
   })
 
   return (
     <>
       <directionalLight ref={light} intensity={1.6} />
+      <group ref={spin}>
       <group ref={outer}>
         <group ref={inner}>
           <mesh
@@ -465,6 +495,7 @@ function Clover({ still }) {
           <primitive object={helpers.group} />
           {inspecting && <Annotations helpers={helpers} />}
         </group>
+      </group>
       </group>
     </>
   )

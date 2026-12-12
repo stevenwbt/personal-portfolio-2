@@ -4,7 +4,9 @@ import { ScrollSmoother } from 'gsap/ScrollSmoother'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Footer from '../components/Footer'
 import MetallicClover from '../components/clover3d/MetallicClover'
-import { WorkGrid } from './HomeNext'
+import ShaderBackground from '../components/ShaderBackground'
+import { FORMED_EVENT, hasFormed } from '../components/clover3d/store'
+import WorkGrid from '../components/WorkGrid'
 
 /*
   The landing page, from Figma "PORTFOLIO" (node 638:3672): one screen with
@@ -65,7 +67,42 @@ function useHeroHold(mainRef, heroRef, workRef, shadeRef) {
   }, [mainRef, heroRef, workRef, shadeRef])
 }
 
+/*
+  The splash: on arrival only the clover shows, spinning in as its wireframe
+  (CloverScene's intro). Everything else on the page, the top bar included,
+  waits hidden and the page can't scroll; once the chrome has nearly formed
+  the scene announces it and the rest fades in around it (index.css,
+  html[data-splash]).
+
+  Skipped when arriving for the work (#work), under reduced motion, or once
+  the clover has already formed this visit. A safety timer reveals the page
+  regardless, so a slow or failed load never leaves it blank.
+*/
+const SPLASH_MAX_MS = 7000
+
+function useSplash() {
+  useEffect(() => {
+    const root = document.documentElement
+    if (
+      hasFormed() ||
+      window.location.hash === '#work' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    )
+      return
+    root.dataset.splash = ''
+    const reveal = () => delete root.dataset.splash
+    window.addEventListener(FORMED_EVENT, reveal)
+    const timer = setTimeout(reveal, SPLASH_MAX_MS)
+    return () => {
+      window.removeEventListener(FORMED_EVENT, reveal)
+      clearTimeout(timer)
+      reveal()
+    }
+  }, [])
+}
+
 export default function HomeLanding() {
+  useSplash()
   const mainRef = useRef(null)
   const heroRef = useRef(null)
   const workRef = useRef(null)
@@ -94,13 +131,31 @@ export default function HomeLanding() {
       <section
         ref={heroRef}
         aria-label="Introduction"
-        className="relative flex will-change-transform min-h-[100svh] flex-col pt-[clamp(84px,9vw,120px)] pb-[clamp(28px,4vw,48px)] lg:min-h-[calc(100svh-clamp(170px,22svh,240px))]"
+        className="relative isolate flex will-change-transform min-h-[100svh] flex-col pt-[clamp(84px,9vw,120px)] pb-[clamp(28px,4vw,48px)] lg:min-h-[calc(100svh-clamp(170px,22svh,240px))]"
       >
+        {/* A faint green wash drifting behind the clover, edge to edge,
+            fading out before the hero's bottom so it never ends in a line. */}
+        <ShaderBackground
+          data-splash-hide
+          className="absolute inset-y-0 -z-10 h-full [mask-image:linear-gradient(to_bottom,black_55%,transparent)]"
+          style={{ left: `calc(-1 * ${GUTTER})`, width: `calc(100% + 2 * ${GUTTER})` }}
+        />
         <div className="relative flex flex-1 items-center justify-center">
-          <MetallicClover className="w-[min(86vw,60svh,680px)] lg:w-[min(48svh,560px)]" />
+          <div className="relative">
+            <MetallicClover className="w-[min(86vw,60svh,680px)] lg:w-[min(48svh,560px)]" />
+            {/* The splash's line: shown only while the clover spins in, then
+                dissolves as the page appears (index.css, data-splash-only). */}
+            <p
+              data-splash-only
+              aria-hidden="true"
+              className="pointer-events-none absolute top-[86%] left-1/2 -translate-x-1/2 font-mono text-[12px] leading-none tracking-[0.04em] whitespace-nowrap text-[#6e6e6e]"
+            >
+              stay with me
+            </p>
+          </div>
         </div>
 
-        <div className="flex flex-col gap-6">
+        <div data-splash-hide className="flex flex-col gap-6">
           <div>
             <p className="mb-[0.35em] text-[clamp(12px,0.9vw,14px)] leading-none font-medium tracking-[-0.01em] text-[#8a8a8a]">
               Steven Heng / <span lang="zh">方伟全</span> / Sté (stay) with me.
@@ -121,6 +176,7 @@ export default function HomeLanding() {
       <section
         ref={workRef}
         id="work"
+        data-splash-hide
         aria-labelledby="work-title"
         className="bg-noise relative z-10 pt-[clamp(32px,3vw,48px)] pb-[clamp(48px,6vw,80px)]"
         style={{ marginInline: `calc(-1 * ${GUTTER})`, paddingInline: GUTTER }}

@@ -21,12 +21,6 @@ export default function useSmoothScroll(route) {
   useEffect(() => {
     // Hijacking the scrollbar is exactly what this asks us not to do.
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    /* The canvas scrolls sideways in its own container; on a phone it's a
-       plain page. Either way a smoothed window would only get in the way. */
-    if (route === '/canvas' || route.startsWith('/canvas/')) {
-      window.scrollTo(0, 0)
-      return
-    }
 
     const smoother = ScrollSmoother.create({
       smooth: 2,

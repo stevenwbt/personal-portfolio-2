@@ -40,7 +40,7 @@ const Intro = ({ label, title, children }) => (
     <div className="space-y-[15px]">
       <Label>{label}</Label>
       {title && (
-        <h2 className="font-serif text-[clamp(1.5rem,2.3vw,2.05rem)] leading-[1.18] font-normal tracking-[-0.01em] text-balance text-black">
+        <h2 className="font-serif text-[clamp(1.5rem,2.3vw,2.05rem)] leading-[1.18] font-normal tracking-[-0.01em] text-balance text-graphite">
           {title}
         </h2>
       )}
@@ -140,7 +140,7 @@ const Hero = () => (
 /* Title and the role / timeline / team / tools row under the hero. */
 const Header = () => (
   <div className="space-y-[10px]">
-    <h1 className="font-serif text-[clamp(2rem,3.6vw,3.2rem)] leading-none font-normal text-black">
+    <h1 className="font-serif text-[clamp(2rem,3.6vw,3.2rem)] leading-none font-normal text-graphite">
       Loopsen
     </h1>
     <dl className="grid grid-cols-2 gap-x-6 gap-y-7 pt-2 sm:grid-cols-4 sm:gap-x-[clamp(24px,5vw,86px)]">

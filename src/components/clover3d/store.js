@@ -40,6 +40,20 @@ export const cloverStore = {
 export const useClover = () => useSyncExternalStore(cloverStore.subscribe, cloverStore.get)
 
 /*
+  The splash: the scene announces once that the chrome has (nearly) formed,
+  so the page can reveal itself around it. The wrapper announces it too when
+  the scene can't run, so the page never waits on a clover that won't come.
+*/
+export const FORMED_EVENT = 'clover:formed'
+let formed = false
+export function announceFormed() {
+  if (formed) return
+  formed = true
+  window.dispatchEvent(new Event(FORMED_EVENT))
+}
+export const hasFormed = () => formed
+
+/*
   Keyboard turns: the wrapper queues an angular kick, the scene takes it on
   its next frame and lets it coast like a throw.
 */

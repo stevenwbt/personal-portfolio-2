@@ -3,7 +3,6 @@ import { createPortal } from 'react-dom'
 import gsap from 'gsap'
 import { ScrollSmoother } from 'gsap/ScrollSmoother'
 import Footer from '../components/Footer'
-import { PERSPECTIVES } from '../data/about-canvas'
 import portrait from '../assets/about-next/passport.webp'
 import sparkler from '../assets/about-next/sparkler.png'
 import poodle from '../assets/about-next/poodle.png'
@@ -23,12 +22,10 @@ import singing from '../assets/about-next/singing.webp'
 */
 
 const GUTTER = 'clamp(16px,2.08vw,30px)'
-const perspective = (id) => PERSPECTIVES.find((p) => p.id === id)
 
 /*
-  Who's reading. The curious visitor's version is the Figma frame's own copy;
-  the recruiter's and teammate's are the canvas About wall's (data/about-canvas.js),
-  so both pages say the same thing.
+  Who's reading: one heading and a few paragraphs for each, picked with the
+  READ THIS AS chips. The curious visitor's is the Figma frame's own copy.
 */
 const AUDIENCES = [
   {
@@ -41,21 +38,34 @@ const AUDIENCES = [
       'Born and raised in Indonesia, I’m currently based in Seattle.',
     ],
   },
-  { label: 'A recruiter', ...pick(perspective('hiring')) },
-  { label: 'A teammate', ...pick(perspective('working')) },
+  {
+    label: 'A recruiter',
+    heading: 'I like making sense of complicated things.',
+    text: [
+      'I’m a product designer from Indonesia, currently based in Seattle. I studied Informatics and Psychology at the University of Washington, where I became interested in how technology shapes human behavior and vice versa.',
+      'I’ve designed enrollment experiences at Delta Dental, explored AI-powered security workflows through a capstone with Google, and taught design and technology at the UW Information School.',
+      'I’m drawn to ambiguous problems, complex systems, and human-AI interaction. I enjoy getting my hands dirty with code and exploring how AI can help me move faster without compromising the craft behind what I build.',
+    ],
+  },
+  {
+    label: 'A teammate',
+    heading: 'I like figuring things out together.',
+    text: [
+      'I enjoy bringing people into the process early, sharing unfinished ideas, and asking questions that sometimes challenge my own assumptions.',
+      'I like getting into the technical details with engineers just as much as I enjoy discussing the bigger picture with PMs. I’d rather make something tangible early, whether that’s a quick sketch, a prototype, or a few lines of code, than spend too long talking about it.',
+      'I appreciate honest feedback, curious people, and teammates who care about what they’re building. I don’t mind being wrong if it gets us somewhere better.',
+    ],
+  },
   {
     label: 'A fragrance enthusiast',
-    heading: 'I make perfumes on the side.',
+    heading: 'I make things you can smell, too.',
     text: [
-      'Fragrance started as curiosity and turned into a craft. I blend my own perfumes, and I’m currently building my own fragrance label.',
-      'Perfume and product design ask the same thing of me: patience with small details, and a lot of iteration before something feels right.',
+      'I took my first perfumery class three years ago and have been blending my own fragrances ever since. I’m fascinated by how different ingredients come together and how even the smallest adjustment can change an entire composition.',
+      'What I love about perfumery is that it’s both technical and intuitive. There’s chemistry, experimentation, and a lot of trial and error, but there’s also a point where you just have to trust your nose.',
+      'I’m currently building my own fragrance label, LUCKRUNS. It’s something I’ve wanted to do for a while, and I’m excited to see where it takes me.',
     ],
   },
 ]
-
-function pick({ heading, text }) {
-  return { heading, text }
-}
 
 /*
   The collage, at the frame's own placement. Every box is a percentage of the
