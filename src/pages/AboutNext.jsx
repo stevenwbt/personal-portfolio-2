@@ -1,440 +1,420 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import gsap from 'gsap'
+import { ScrollSmoother } from 'gsap/ScrollSmoother'
 import Footer from '../components/Footer'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import portrait from '../assets/about-next/portrait-green.webp'
-import signature from '../assets/about-next/signature.png'
-import seattleStamp from '../assets/home2/id/seattle.webp'
-import jakartaStamp from '../assets/home2/id/jakarta.webp'
-import graduation from '../assets/about-next/graduation.png'
+import { PERSPECTIVES } from '../data/about-canvas'
+import portrait from '../assets/about-next/passport.webp'
 import sparkler from '../assets/about-next/sparkler.png'
+import poodle from '../assets/about-next/poodle.png'
+import badminton from '../assets/about-next/badminton.png'
+import huddle from '../assets/about-next/huddle.png'
 import friends from '../assets/about-next/friends.png'
 import perfume from '../assets/about-next/perfume.png'
-import poodle from '../assets/about-next/poodle.png'
-import huddle from '../assets/about-next/huddle.png'
-import badminton from '../assets/about-next/badminton.png'
-import tennis from '../assets/about-next/tennis.png'
-
-gsap.registerPlugin(ScrollTrigger)
+import singing from '../assets/about-next/singing.webp'
 
 /*
-  The About page, from Figma "PORTFOLIO / Desktop - 10" (node 511:2603).
-  Served at /about and reached from the new homepage's nav; it shares that
-  page's glass top bar (App renders it as a standalone route).
+  The About page, from Figma "PORTFOLIO / Desktop - 29" (node 640:3757).
+  Served at /about with the homepage's top bar.
 
-  The photos are the frame's own exports from assets/images, each already
-  cropped to its slot at 2× (a 608×261 slot is a 1216×522 file), so they
-  drop in with no further cropping and stay sharp on retina screens.
+  Top: who I am, in the version written for whoever's reading (picked in the
+  READ THIS AS chips under the heading). Middle: a loose collage of photos, right
+  aligned. Bottom: the timeline in five columns.
 */
 
+const GUTTER = 'clamp(16px,2.08vw,30px)'
+const perspective = (id) => PERSPECTIVES.find((p) => p.id === id)
+
 /*
-  Who's reading. Each pill under FOR: swaps the heading and the paragraph to
-  the versions written for that reader; Just curious is the general one and the
-  default. `text` is one paragraph, or a list of them.
+  Who's reading. The curious visitor's version is the Figma frame's own copy;
+  the recruiter's and teammate's are the canvas About wall's (data/about-canvas.js),
+  so both pages say the same thing.
 */
 const AUDIENCES = [
   {
-    label: 'Just curious',
-    heading: 'There’s more to me than pixels.',
+    label: 'A curious visitor',
+    heading: 'I’m drawn to the little things people don’t always notice, but always feel.',
     text: [
-      'I like making the invisible felt. I’m drawn to the little details people don’t always notice, but always feel. As AI makes building faster, I care about craft as much as speed.',
-      'Lately, I’ve been exploring motion design and integrating AI into my creative workflows.',
-      'Outside of design, I make perfumes, play racket sports, watch horror films, and remove em dashes from sentences I definitely wrote myself.',
+      'That curiosity takes me to human behavior, engineering, fragrance, music, and everything in between.',
+      'I like understanding how things work, questioning why they work that way, and making them feel a little more right.',
+      'As a designer and perfumer, I’ve grown to appreciate craft and the intention behind every little detail. I embrace AI as a way to explore more, build faster, and spend more time on the things that deserve care.',
+      'Born and raised in Indonesia, I’m currently based in Seattle.',
     ],
+  },
+  { label: 'A recruiter', ...pick(perspective('hiring')) },
+  { label: 'A teammate', ...pick(perspective('working')) },
+  {
+    label: 'A fragrance enthusiast',
+    heading: 'I make perfumes on the side.',
+    text: [
+      'Fragrance started as curiosity and turned into a craft. I blend my own perfumes, and I’m currently building my own fragrance label.',
+      'Perfume and product design ask the same thing of me: patience with small details, and a lot of iteration before something feels right.',
+    ],
+  },
+]
+
+function pick({ heading, text }) {
+  return { heading, text }
+}
+
+/*
+  The collage, at the frame's own placement. Every box is a percentage of the
+  collage (596 × 485 at 1440), so it scales as one piece. `note` is the
+  caption shown when a photo is hovered or focused.
+*/
+const PHOTOS = [
+  {
+    src: portrait,
+    x: 0,
+    y: 4.7,
+    w: 27.7,
+    h: 39,
+    colour: true,
+    note: 'Hi, that’s me!',
+    alt: 'Passport-style photo of Steven in a dark sweater, in black and white against a lime green backdrop',
   },
   {
-    label: 'Hiring',
-    heading: 'A little about my journey.',
-    text: [
-      'I’m a product designer from Indonesia, based in Seattle, with a background in Informatics and Psychology from UW.',
-      'My experiences span designing enrollment experiences at Delta Dental, AI-powered security workflows with Google, and teaching at UW.',
-      'I’m drawn to ambiguous problems, complex systems, and bringing ideas to life beyond Figma.',
-    ],
+    src: sparkler,
+    x: 30.4,
+    y: 0,
+    w: 23.8,
+    h: 27.6,
+    note: 'Playing fireworks at my grandma’s house',
+    alt: 'Steven as a small child holding a lit sparkler',
   },
   {
-    label: 'Future teammates',
-    heading: 'A designer who speaks your language.',
-    text: [
-      'I like bringing people into the design process early, sharing unfinished ideas, and making decisions together.',
-      'I enjoy getting into technical details with engineers and understanding the bigger picture with PMs. I’m not attached to being right, but I care about getting things right.',
-      'I value open feedback, thoughtful execution, and knowing when to move fast and when to slow down.',
-    ],
+    src: poodle,
+    x: 55.5,
+    y: 0,
+    w: 23,
+    h: 27.6,
+    note: 'Maple, my cute gray poodle!',
+    alt: 'Maple, a toy poodle with a bow, sitting on a table',
+  },
+  {
+    src: badminton,
+    x: 30.4,
+    y: 29.3,
+    w: 27.9,
+    h: 24.1,
+    note: 'Been playing badminton since I was 9 (almost trained professionally)',
+    alt: 'Steven mid-smash on an indoor badminton court',
+  },
+  {
+    src: huddle,
+    x: 59.6,
+    y: 29.3,
+    w: 26.7,
+    h: 24.1,
+    note: 'Love adventures and outdoors',
+    alt: 'Five friends in ski helmets huddled in a circle, seen from below',
+  },
+  {
+    src: friends,
+    x: 6.2,
+    y: 45.4,
+    w: 22,
+    h: 40.4,
+    note: 'Friends!',
+    alt: 'A group of friends posing on the grass under tall evergreens',
+  },
+  {
+    src: perfume,
+    x: 30.4,
+    y: 55.4,
+    w: 36.2,
+    h: 44.6,
+    note: 'I make perfumes on the side, currently building my own fragrance label',
+    alt: 'Measuring fragrance oil into a glass bottle on a digital scale, surrounded by small vials',
+  },
+  {
+    src: singing,
+    x: 68,
+    y: 55.4,
+    w: 32,
+    h: 32.8,
+    note: 'Singing covers with friends',
+    alt: 'Steven singing into a microphone beside a friend on keys and another on guitar',
   },
 ]
 
-const EXPERIENCE = [
-  { when: '2025-26', role: 'Teaching Assistant', org: 'UW Information School' },
-  { when: '2025', role: 'Product Engineer', org: 'Google (Capstone)' },
-  { when: '2025', role: 'Product Design Intern', org: 'Delta Dental' },
-  { when: '2024', role: 'Product Development Intern', org: 'Januity' },
+const TIMELINE = [
+  {
+    when: '2022-26',
+    org: 'University of Washington',
+    lines: ['Pursued Psychology,', 'then Informatics focusing on', 'HCI and Biomedical Informatics.'],
+  },
+  {
+    when: '2025-26',
+    org: 'UW Information School',
+    lines: ['Teaching Assistant for', 'INFO 498: AI and UX', 'INFO 468: Health Design'],
+  },
+  {
+    when: '2025',
+    org: 'Google',
+    lines: ['Product Designer/Engineer', 'Capstone, Created AI tooling', 'to automate security patch-porting'],
+  },
+  {
+    when: '2025',
+    org: 'Delta Dental',
+    lines: ['Product Design Intern,', 'Enhanced enrollment experiences', 'for brokers and employers.'],
+  },
+  {
+    when: '2024',
+    org: 'Januity',
+    lines: ['First Product Intern,', 'Designed for hospital kiosk', 'system and user app.'],
+  },
 ]
 
 /*
-  The gallery, row by row, at the frame's slot sizes (w × h, in px at 1440).
-  Each tile grows in proportion to its width and holds its own aspect ratio,
-  so every row comes out level and fills the column at any width.
-*/
-/* `note` is the caption that pops up over a photo on hover. */
-const ROWS = [
-  [
-    {
-      src: graduation,
-      w: 608,
-      h: 261,
-      note: 'Graduated from UW this year!',
-      alt: 'Steven and five friends in graduation caps and purple stoles at commencement',
-    },
-    {
-      src: sparkler,
-      w: 276,
-      h: 261,
-      note: 'Playing fireworks at my grandma’s house',
-      alt: 'Steven as a small child in a teal dress, holding a lit sparkler',
-    },
-  ],
-  [
-    {
-      src: friends,
-      w: 217,
-      h: 325,
-      note: 'Friends!',
-      alt: 'A group of friends posing on the grass under tall evergreens',
-    },
-    {
-      src: perfume,
-      w: 321,
-      h: 325,
-      note: 'I make perfumes on the side, currently building my own fragrance label',
-      alt: 'Measuring fragrance oil into a glass bottle on a digital scale, surrounded by small vials',
-    },
-    {
-      src: poodle,
-      w: 331,
-      h: 325,
-      note: 'Maple, my cute gray poodle!',
-      alt: 'Maple, a brown toy poodle with a bow, sitting on a table',
-    },
-  ],
-  [
-    {
-      src: huddle,
-      w: 346,
-      h: 260,
-      note: 'Love adventures and outdoors',
-      alt: 'Five friends in ski helmets and goggles huddled in a circle, seen from below against a blue sky',
-    },
-    {
-      src: badminton,
-      w: 365,
-      h: 260,
-      note: 'Been playing badminton since I was 9 (almost trained professionally)',
-      alt: 'Steven mid-smash on an indoor badminton court',
-    },
-    {
-      src: tennis,
-      w: 152,
-      h: 260,
-      note: 'Been into tennis lately..',
-      alt: 'Outdoor tennis courts under floodlights',
-    },
-  ],
-]
+  The heading, the READ THIS AS chips under it, then the paragraphs.
 
-/*
-  Keepsakes laid over the photos, as in the Figma frame (538:776, 538:778,
-  539:781): the Seattle stamp hanging off the grid's left edge, the Jakarta
-  stamp across the perfume and poodle shots, and the signature in the bottom
-  right corner. In colour, over the greyscale photos. Left and width are
-  percentages of the grid's width; top is a percentage of its height (the
-  photos plus the padding that leaves the signature room to hang below).
+  Every version is rendered, stacked in one grid cell (one cell for the
+  headings, one for the paragraphs), and only the chosen one is shown, so
+  each cell is always as tall as its longest version and switching never
+  moves the chips or the collage below. The chosen version fades up into place.
 */
-const STICKERS = [
-  { src: seattleStamp, left: -6, top: 25, width: 17.5 },
-  { src: jakartaStamp, left: 58, top: 20, width: 16.5 },
-  { src: signature, left: 62, top: 79.5, width: 29.8 },
-]
-
-/*
-  The heading, the pills, and the paragraph they control.
-
-  Every version is rendered, stacked in one grid cell, and only the chosen one
-  is shown. The cell is therefore always as tall as the longest version, so
-  switching never moves anything below it (including the pinned timeline's
-  scroll positions). The chosen version fades up into place.
-*/
-function AudienceBlurb() {
+function Intro() {
   const [active, setActive] = useState(0)
-  const textRefs = useRef([])
-  const headingRef = useRef(null)
-
-  // Opacity and position only, cleared when done. (autoAlpha would leave an
-  // inline `visibility: visible` that outranks the `invisible` class, so every
-  // version you'd ever picked would stay on screen, stacked.)
-  const fadeIn = (el) =>
-    gsap.fromTo(
-      el,
-      { opacity: 0, y: 6 },
-      { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out', clearProps: 'opacity,transform' },
-    )
+  const refs = useRef([])
 
   const choose = (i) => {
     if (i === active) return
     setActive(i)
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    if (textRefs.current[i]) fadeIn(textRefs.current[i])
-    if (headingRef.current) fadeIn(headingRef.current)
+    const els = refs.current[i]
+    if (els?.length)
+      gsap.fromTo(
+        els,
+        { opacity: 0, y: 6 },
+        { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out', clearProps: 'opacity,transform' },
+      )
   }
 
+  // Each version registers its heading and its paragraphs, so both fade in.
+  const keep = (i, slot) => (el) => {
+    refs.current[i] ??= []
+    refs.current[i][slot] = el
+  }
+
+  const layer = (i) => `col-start-1 row-start-1 ${i === active ? 'visible' : 'invisible'}`
+
   return (
-    <>
-      <div className="flex flex-col gap-[5px] leading-none">
-        <p className="text-[18px] tracking-[-0.01em] text-[#787878]">Halo, I’m Steven (sté),</p>
-        {/* Recoleta, at the heading's existing size. */}
-        <h1
-          ref={headingRef}
-          className="font-serif text-[clamp(1.6rem,2.22vw,2rem)] leading-none font-normal tracking-[-0.01em] text-black"
-        >
-          {AUDIENCES[active].heading}
-        </h1>
-      </div>
+    <section>
+      <p className="text-[clamp(14px,1.1vw,16px)] leading-none font-medium tracking-[-0.01em] text-[#555]">
+        Steven Heng / 方伟全 / Sté (stay) with me.
+      </p>
 
-      <div className="flex flex-col gap-[10px]">
-        <p
-          id="for-label"
-          className="font-mono text-[14px] leading-none tracking-[-0.03em] text-[#a8a8a8]"
-        >
-          FOR:
-        </p>
-        <div role="group" aria-labelledby="for-label" className="flex flex-wrap gap-[9px]">
-          {AUDIENCES.map((a, i) => (
-            <button
+      <div className="mt-[clamp(8px,0.7vw,10px)] grid">
+        {AUDIENCES.map((a, i) => {
+          // Only the shown version is the page's h1.
+          const H = i === active ? 'h1' : 'p'
+          return (
+            <H
               key={a.label}
-              type="button"
-              aria-pressed={i === active}
-              aria-controls="audience-blurb"
-              onClick={() => choose(i)}
-              className={`cursor-pointer rounded-[18px] border px-[10px] py-[5px] text-[16px] leading-none tracking-[-0.03em] whitespace-nowrap transition-colors duration-200 ${
-                i === active
-                  ? 'border-[#3a3a3a] bg-[#3a3a3a] text-white'
-                  : 'border-[#bdbdbd] text-black hover:bg-black/5'
-              }`}
+              ref={keep(i, 0)}
+              aria-hidden={i !== active}
+              className={`${layer(i)} font-serif text-[clamp(1.6rem,2.15vw,1.95rem)] leading-[1.1] font-normal tracking-[-0.01em] text-[#555]`}
             >
-              {a.label}
-            </button>
-          ))}
-        </div>
+              {a.heading}
+            </H>
+          )
+        })}
       </div>
 
-      <div id="audience-blurb" aria-live="polite" className="grid max-w-[1090px]">
+      <nav
+        aria-labelledby="read-as"
+        className="mt-[clamp(14px,1.3vw,20px)] flex flex-wrap items-center gap-x-[18px] gap-y-2"
+      >
+        <p
+          id="read-as"
+          className="font-mono text-[13px] leading-none tracking-[0.02em] text-[#8a8a8a] uppercase"
+        >
+          Read this as
+        </p>
+        <ul className="flex flex-wrap gap-[10px]">
+          {AUDIENCES.map((a, i) => (
+            <li key={a.label}>
+              <button
+                type="button"
+                aria-pressed={i === active}
+                aria-controls="audience-blurb"
+                onClick={() => choose(i)}
+                className={`cursor-pointer rounded-[4px] border px-[6px] py-[5px] text-[15px] leading-none tracking-[-0.01em] transition-colors duration-200 ${
+                  i === active
+                    ? 'border-[#c9ec9b] bg-[#f1fbe3] text-[#4c8a0b]'
+                    : 'border-[#dcdcdc] text-[#8a8a8a] hover:border-[#bdbdbd] hover:text-black'
+                }`}
+              >
+                {a.label}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div id="audience-blurb" aria-live="polite" className="mt-[clamp(18px,1.7vw,24px)] grid">
         {AUDIENCES.map((a, i) => (
           <div
             key={a.label}
-            ref={(el) => {
-              textRefs.current[i] = el
-            }}
+            ref={keep(i, 1)}
             aria-hidden={i !== active}
-            className={`col-start-1 row-start-1 flex flex-col gap-[0.7em] text-[18px] leading-[1.1] tracking-[-0.03em] text-[#515151] ${
-              i === active ? 'visible' : 'invisible'
-            }`}
+            className={`${layer(i)} flex max-w-[720px] flex-col gap-[1em] text-[16px] leading-[1.1] tracking-[-0.01em] text-[#555]`}
           >
-            {[a.text].flat().map((t) => (
+            {a.text.map((t) => (
               <p key={t}>{t}</p>
             ))}
           </div>
         ))}
       </div>
-    </>
+    </section>
   )
 }
 
 /*
-  The scroll: on wide screens nothing on the page moves except the photos.
-
-  The page is pinned for as long as the photos have left to show, and the
-  scroll drives the photo track up inside its own frame instead. The frame
-  runs from where the photos start down to just above the bottom of the
-  screen, and clips them at its top edge, so they slide away under the
-  timeline's row rather than over the intro.
-
-  A pin (not CSS sticky, which does nothing inside ScrollSmoother: the content
-  is transformed, not scrolled), set up one frame late because App creates the
-  smoother just after this page's effects run. Below 1024px, and under reduced
-  motion, the page simply scrolls.
+  The collage. On wide screens it's a fixed arrangement, right aligned, each
+  photo greyscale until hovered (the portrait stays in colour). Below 768px
+  the same photos fall into a plain two-column grid.
 */
-const BOTTOM_GAP = 30
+function Collage({ sectionRef }) {
+  // The hovered photo's caption. On wide screens it sits to the left of the
+  // whole collage, level with the middle of the hovered photo; on phones,
+  // above the grid. It keeps its last text and place while fading out, so it
+  // doesn't blank or jump mid-fade.
+  const [note, setNote] = useState({ text: '', on: false, y: 0 })
+  const show = (p) => setNote({ text: p.note, on: true, y: p.y + p.h / 2 })
+  const hide = () => setNote((n) => ({ ...n, on: false }))
 
-function usePhotoScroll(mainRef, frameRef, trackRef) {
+  return (
+    <section
+      ref={sectionRef}
+      aria-label="Photos"
+      className="relative mt-[clamp(40px,4vw,56px)] md:ml-auto md:w-[min(100%,max(430px,43.2%))]"
+    >
+      <p
+        aria-hidden="true"
+        style={{ '--ny': `${note.y}%` }}
+        className={`pointer-events-none absolute -top-[2.4em] left-0 z-10 w-max max-w-full bg-clover px-[0.7em] py-[0.45em] text-[13px] leading-[1.2] tracking-[-0.01em] text-black transition-opacity duration-200 md:top-(--ny) md:right-[calc(100%+clamp(10px,1vw,16px))] md:left-auto md:max-w-[240px] md:-translate-y-1/2 ${note.on ? 'opacity-100' : 'opacity-0'}`}
+      >
+        {note.text}
+      </p>
+      <div className="grid grid-cols-2 gap-2 md:block md:aspect-[596/485] md:w-full">
+        {PHOTOS.map((p) => (
+          <figure
+            key={p.src}
+            tabIndex={0}
+            onMouseEnter={() => show(p)}
+            onMouseLeave={hide}
+            onFocus={() => show(p)}
+            onBlur={hide}
+            style={{
+              '--x': `${p.x}%`,
+              '--y': `${p.y}%`,
+              '--w': `${p.w}%`,
+              '--h': `${p.h}%`,
+            }}
+            className="group relative aspect-[4/3] min-w-0 overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-ink md:absolute md:top-(--y) md:left-(--x) md:aspect-auto md:h-(--h) md:w-(--w)"
+          >
+            <img
+              src={p.src}
+              alt={p.alt}
+              decoding="async"
+              draggable="false"
+              className={`block size-full object-cover transition-[filter] duration-300 ${p.colour ? '' : 'grayscale group-hover:grayscale-0 group-focus-visible:grayscale-0'}`}
+            />
+            <figcaption className="sr-only">{p.note}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function Timeline({ listRef }) {
+  return (
+    <ol
+      ref={listRef}
+      id="experience"
+      aria-label="Experience"
+      className="mt-[clamp(64px,8vw,120px)] grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:flex lg:justify-between"
+    >
+      {TIMELINE.map((t) => (
+        <li key={t.org} className="text-[16px] leading-[1.05] tracking-[-0.01em]">
+          <p className="font-mono text-[15px] tracking-[0.01em] text-[#77cf10]">{t.when}</p>
+          <p className="mt-[6px] text-black">{t.org}</p>
+          <p className="mt-[8px] text-[#a6a6a6]">
+            {t.lines.map((l, i) => (
+              <span key={l}>
+                {i > 0 && <br />}
+                {l}
+              </span>
+            ))}
+          </p>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+/*
+  A cue pinned low on the left edge (below the intro text it would otherwise cross), so it's clear there's more
+  below the photos: shown while the collage is on screen and the timeline
+  isn't yet. Rotated to read bottom to top, its arrow pointing down; a click
+  glides to the timeline.
+
+  Portalled to <body>: inside the smoothed content a fixed element would
+  scroll with the page.
+*/
+function ExperienceCue({ collageRef, timelineRef }) {
+  const [shown, setShown] = useState(false)
+
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const mm = gsap.matchMedia()
-    const raf = requestAnimationFrame(() => {
-      mm.add('(min-width: 1024px)', () => {
-        const main = mainRef.current
-        const frame = frameRef.current
-        const track = trackRef.current
-
-        // Frame height: from its top down to just above the screen's bottom.
-        // Measured against <main>, so it's unaffected by the pin's transform.
-        const fit = () => {
-          const top = frame.getBoundingClientRect().top - main.getBoundingClientRect().top
-          frame.style.height = `${Math.max(240, window.innerHeight - top - BOTTOM_GAP)}px`
-        }
-        const overflow = () => Math.max(0, track.offsetHeight - frame.clientHeight)
-
-        fit()
-        ScrollTrigger.addEventListener('refreshInit', fit)
-
-        gsap.to(track, {
-          y: () => -overflow(),
-          ease: 'none',
-          scrollTrigger: {
-            trigger: main,
-            start: 'top top',
-            end: () => `+=${overflow()}`,
-            pin: main,
-            // The smoother moves content with transforms, so the pin must too.
-            pinType: 'transform',
-            scrub: true,
-            invalidateOnRefresh: true,
-          },
-        })
-
-        return () => {
-          ScrollTrigger.removeEventListener('refreshInit', fit)
-          frame.style.height = ''
-        }
-      })
+    const seen = { collage: false, timeline: false }
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries)
+        seen[e.target === collageRef.current ? 'collage' : 'timeline'] = e.isIntersecting
+      setShown(seen.collage && !seen.timeline)
     })
-    return () => {
-      cancelAnimationFrame(raf)
-      mm.revert()
-    }
-  }, [mainRef, frameRef, trackRef])
+    if (collageRef.current) io.observe(collageRef.current)
+    if (timelineRef.current) io.observe(timelineRef.current)
+    return () => io.disconnect()
+  }, [collageRef, timelineRef])
+
+  const go = (e) => {
+    e.preventDefault()
+    const target = timelineRef.current
+    if (!target) return
+    const smoother = ScrollSmoother.get()
+    if (smoother) smoother.scrollTo(target, true, 'center center')
+    else target.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }
+
+  return createPortal(
+    <a
+      href="#experience"
+      onClick={go}
+      tabIndex={shown ? 0 : -1}
+      aria-hidden={!shown}
+      className={`fixed top-[68%] left-[clamp(6px,1vw,14px)] z-40 -translate-y-1/2 rotate-180 font-mono text-[12px] leading-none tracking-[0.04em] whitespace-nowrap text-[#8a8a8a] uppercase transition-[opacity,color] duration-300 [writing-mode:vertical-rl] hover:text-black ${shown ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+    >
+      <span aria-hidden="true">← </span>Work experience
+    </a>,
+    document.body,
+  )
 }
 
 export default function AboutNext() {
-  const mainRef = useRef(null)
-  const frameRef = useRef(null)
-  const trackRef = useRef(null)
-  usePhotoScroll(mainRef, frameRef, trackRef)
-  // The hovered photo's caption, shown in one fixed spot above the grid. It
-  // keeps its last text while fading out, so it doesn't blank mid-fade.
-  const [note, setNote] = useState({ text: '', on: false })
-  const showNote = (text) => setNote({ text, on: true })
-  const hideNote = () => setNote((n) => ({ ...n, on: false }))
-
+  const collageRef = useRef(null)
+  const timelineRef = useRef(null)
   return (
-    /* A little tighter at the top than the homepage, so the photos get as
-       much of the screen as possible while the page holds still. */
     <main
-      ref={mainRef}
-      className="bg-noise px-[clamp(16px,2.08vw,30px)] pt-[clamp(130px,10.4vw,150px)] pb-[clamp(64px,8vw,120px)] font-sans lg:min-h-svh lg:pb-0"
+      className="bg-noise pt-[clamp(96px,7.4vw,106px)] font-sans"
+      style={{ paddingInline: GUTTER }}
     >
-      {/* ── Intro ── */}
-      <section className="flex flex-col gap-[30px] md:flex-row md:items-center">
-        {/* Figma 528:762: the passport photo in its cream mount, exported whole. */}
-        <img
-          src={portrait}
-          alt="Steven in glasses and a dark sweater, in black and white against a lime green backdrop"
-          width={201}
-          height={230}
-          className="h-auto w-full max-w-[201px] shrink-0"
-        />
-
-        <div className="flex min-w-0 flex-1 flex-col gap-[18px]">
-          <AudienceBlurb />
-        </div>
-      </section>
-
-      {/* ── Experience and photos ── */}
-      <section className="mt-[clamp(48px,4.2vw,64px)] flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between">
-        <ol
-          aria-label="Experience"
-          className="flex shrink-0 flex-col gap-[30px] pt-[12px] lg:w-[398px]"
-        >
-          {EXPERIENCE.map((e) => (
-            <li
-              key={`${e.when}-${e.role}`}
-              className="grid grid-cols-[75px_1fr] items-center gap-5 leading-none"
-            >
-              <p className="font-mono text-[18px] tracking-[-0.01em] whitespace-nowrap text-[#77cf10]">
-                {e.when}
-              </p>
-              <div className="text-[clamp(1.25rem,1.67vw,1.5rem)] tracking-[-0.01em]">
-                <p className="text-black">{e.role}</p>
-                <p className="text-[#acacac]">{e.org}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-
-        {/* The frame clips; the track inside it is what the scroll moves.
-            46% wide, as in the reference, rather than the frame's full 62%. */}
-        {/* It clips only top and bottom (a clip-path rather than overflow), so
-            the Seattle stamp can hang off the grid's left edge. */}
-        {/* Raised by its own top padding, which holds the caption above the
-            grid while the photos stay where they were. */}
-        <div className="relative min-w-0 pt-[44px] lg:-mt-[44px] lg:w-[46%]">
-          <p
-            aria-hidden="true"
-            className={`pointer-events-none absolute top-0 left-0 w-max max-w-full bg-clover px-[0.7em] py-[0.45em] text-[clamp(12px,1vw,15px)] leading-[1.2] tracking-[-0.01em] text-black transition duration-200 ${note.on ? 'translate-y-0 opacity-100' : 'translate-y-1 opacity-0'}`}
-          >
-            {note.text}
-          </p>
-          <div ref={frameRef} className="min-w-0 lg:[clip-path:inset(0_-20%_0_-20%)]">
-            <div
-              ref={trackRef}
-              className="relative flex flex-col gap-[12px] pb-[9%] will-change-transform"
-            >
-              {ROWS.map((row, r) => (
-                <div key={r} className="flex gap-[12px]">
-                  {/* Each photo in a cream mount, like the portrait's. The mount is
-                    a wrapper, not the img's own border, so the greyscale filter
-                    on the photo doesn't grey the cream too. Hovering (or
-                    focusing) a photo brings its colour back and shows its
-                    caption above the grid. */}
-                  {row.map((p) => (
-                    <figure
-                      key={p.src}
-                      tabIndex={0}
-                      onMouseEnter={() => showNote(p.note)}
-                      onMouseLeave={hideNote}
-                      onFocus={() => showNote(p.note)}
-                      onBlur={hideNote}
-                      style={{ flex: `${p.w} 1 0`, aspectRatio: `${p.w} / ${p.h}` }}
-                      className="group relative min-w-0 bg-[#ffffed] p-[5px] outline-none focus-visible:ring-2 focus-visible:ring-ink"
-                    >
-                      <img
-                        src={p.src}
-                        alt={p.alt}
-                        width={p.w}
-                        height={p.h}
-                        decoding="async"
-                        className="block size-full object-cover grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0"
-                      />
-                      {/* For screen readers; the visible caption is the shared one. */}
-                      <figcaption className="sr-only">{p.note}</figcaption>
-                    </figure>
-                  ))}
-                </div>
-              ))}
-              {STICKERS.map((k) => (
-                <img
-                  key={k.src}
-                  src={k.src}
-                  alt=""
-                  aria-hidden="true"
-                  decoding="async"
-                  draggable="false"
-                  className="pointer-events-none absolute z-20 h-auto select-none"
-                  style={{ left: `${k.left}%`, top: `${k.top}%`, width: `${k.width}%` }}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
+      <Intro />
+      <Collage sectionRef={collageRef} />
+      <Timeline listRef={timelineRef} />
+      <ExperienceCue collageRef={collageRef} timelineRef={timelineRef} />
       <Footer inset />
     </main>
   )

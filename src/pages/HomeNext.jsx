@@ -9,7 +9,8 @@ import Link from '../components/Link'
 import Footer from '../components/Footer'
 import GlowBackground from '../components/GlowBackground'
 import { navigate } from '../router'
-import clover from '../assets/home2/clover.svg'
+import cloverMark from '../assets/canvas/clover-mark.svg'
+import divider from '../assets/canvas/divider.svg'
 import googleLogo from '../assets/home2/google-logo.png'
 import android from '../assets/home2/android.png'
 /* Loopsen's thumbnail is its motion piece: the loop drawn, the wordmark, then
@@ -86,18 +87,21 @@ const goToWork = (e) => {
   else navigate(WORK_HREF)
 }
 
-/* Hover wears the site's acid green as a pill, as in the original nav. */
-const linkStyle = '-mx-2 rounded-full px-2 py-1 transition-colors duration-200 hover:bg-acid/60'
+/* The canvas bar's links: grey on hover, the current page underlined in
+   acid green. */
+const linkStyle =
+  'shrink-0 rounded-[4px] transition-colors duration-150 hover:text-[#8a8a8a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111] aria-[current=page]:underline aria-[current=page]:decoration-[#b5e640] aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-[5px]'
+
+/* Which link is the page you're on: the homepage is the work. */
+const CURRENT = { '/': 'work', '/about': 'about', '/playground': 'playground' }
 
 /*
-  The top bar. Fixed, so App renders it outside #smooth-wrapper: ScrollSmoother
-  transforms the content, and a fixed element inside a transform scrolls away
-  with it. Solid white with a light #F3F3F3 outline, so the page scrolling
-  underneath never shows through, and corners rounded to match the work
-  sheet's (12px). Links set in DM Mono.
+  The top bar, in the canvas wall's style (HomeCanvas.jsx, CanvasNav), so the
+  website and the canvas share one bar: top left, white, a hairline border,
+  the clover, a short rule, then the links in DM Mono. Fixed, so App renders
+  it outside #smooth-wrapper: ScrollSmoother transforms the content, and a
+  fixed element inside a transform scrolls away with it.
 */
-const PILL = 'bg-white border border-[#f3f3f3]'
-
 /* The clover on the homepage: there's nowhere to go, so scroll to the top. */
 const toTop = () => {
   if (window.location.pathname !== '/') return
@@ -150,20 +154,30 @@ function useScrollProgress(fillRef, spinRef) {
   }, [fillRef, spinRef])
 }
 
-export function HomeNextNav() {
+/*
+  `wide`: the landing page's variant, from Figma "PORTFOLIO" (node 638:3672).
+  The bar spans the page between the gutters and the links spread evenly
+  across it, with no rule after the clover.
+*/
+export function HomeNextNav({ wide = false }) {
   const fillRef = useRef(null)
   const spinRef = useRef(null)
   useScrollProgress(fillRef, spinRef)
+  const current = CURRENT[window.location.pathname]
 
   return (
     <header
       data-home-nav
-      className="pointer-events-none fixed inset-x-0 top-[45px] z-40 flex items-center justify-center gap-4 px-[clamp(16px,2.08vw,30px)]"
+      className={`pointer-events-none fixed inset-x-0 top-4 z-40 px-4 md:top-[calc(40*var(--u))] ${
+        wide ? 'md:px-[clamp(16px,2.08vw,30px)]' : 'md:px-[calc(72*var(--u))]'
+      }`}
     >
       <nav
         aria-label="Main"
         data-nav-pill
-        className={`pointer-events-auto relative flex w-full max-w-[529px] overflow-hidden items-center gap-[clamp(16px,2.8vw,40px)] rounded-[12px] py-[6px] pr-[16px] pl-[8px] ${PILL}`}
+        className={`pointer-events-auto relative flex max-w-full items-center gap-[clamp(12px,1.6vw,22px)] overflow-hidden rounded-[8px] border border-[#ededed] bg-white px-[8px] py-[7px] ${
+          wide ? 'w-full' : 'w-fit'
+        }`}
       >
         {/* How far down the page: a thin line along the bar's bottom edge. */}
         <span
@@ -178,11 +192,11 @@ export function HomeNextNav() {
           to="/"
           aria-label="Home"
           onClick={toTop}
-          className="flex shrink-0 rounded-full transition-opacity duration-200 hover:opacity-60"
+          className="flex shrink-0 rounded-[4px] transition-opacity duration-150 hover:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111]"
         >
           <img
             data-nav-clover
-            src={clover}
+            src={cloverMark}
             alt=""
             width="20"
             height="20"
@@ -193,22 +207,37 @@ export function HomeNextNav() {
         <span
           data-nav-tagline
           aria-hidden="true"
-          className="invisible absolute inset-0 flex items-center justify-center font-mono text-[14px] leading-none tracking-[0.04em] whitespace-nowrap text-black uppercase opacity-0"
+          className="invisible absolute inset-0 flex items-center justify-center font-mono text-[12px] leading-none tracking-[0.04em] whitespace-nowrap text-black uppercase opacity-0"
         >
           stay with me
         </span>
+        {/* The rule rides with the links, so the splash brings it in with them. */}
         <ul
           data-nav-links
-          className="flex flex-1 items-center gap-[clamp(16px,2.8vw,40px)] font-mono text-[14px] leading-none tracking-[0.04em] text-black uppercase"
+          className={`flex min-w-0 items-center gap-[clamp(12px,1.6vw,22px)] pr-[4px] font-mono text-[12px] leading-none tracking-[-0.01em] text-black uppercase ${
+            wide ? 'flex-1 justify-around' : ''
+          }`}
         >
+          <li aria-hidden="true" className={wide ? 'hidden' : 'flex'}>
+            <img src={divider} alt="" width="22" height="1" className="h-px w-[16px] shrink-0 rotate-90" />
+          </li>
           {LINKS.map((l) => (
-            <li key={l.label} className="min-w-0 flex-1">
+            <li key={l.label} className="flex">
               {l.href === WORK_HREF ? (
-                <a href={l.href} onClick={goToWork} className={linkStyle}>
+                <a
+                  href={l.href}
+                  onClick={goToWork}
+                  aria-current={current === l.label ? 'page' : undefined}
+                  className={linkStyle}
+                >
                   {l.label}
                 </a>
               ) : (
-                <Link to={l.href} className={linkStyle}>
+                <Link
+                  to={l.href}
+                  aria-current={current === l.label ? 'page' : undefined}
+                  className={linkStyle}
+                >
                   {l.label}
                 </Link>
               )}
@@ -297,7 +326,7 @@ const GoogleArt = () => (
   `ratio` varies by card so the two columns fall out of step, a staggered wall
   rather than a grid.
 */
-const PROJECTS = [
+export const PROJECTS = [
   {
     href: '/work/google-android-security',
     title: (
@@ -381,8 +410,10 @@ const PROJECTS = [
 const ProjectCard = ({ href, title, year, ratio, Art, order }) => (
   <Link
     to={href}
+    // Inspect can select and drag it (src/inspect).
+    data-inspect="card"
     style={{ '--order': order }}
-    className="group order-(--order) flex flex-col gap-[20px] md:order-none"
+    className="group relative order-(--order) flex flex-col gap-[20px] md:order-none"
   >
     <div
       style={{ aspectRatio: ratio }}
@@ -393,7 +424,7 @@ const ProjectCard = ({ href, title, year, ratio, Art, order }) => (
       </div>
     </div>
     {/* Title on the left, year in the same size on the right. */}
-    <div className="flex items-start justify-between gap-6 text-[clamp(1.05rem,1.46vw,1.3125rem)] leading-[1.12] tracking-[-0.03em]">
+    <div className="flex items-start justify-between gap-6 text-[clamp(0.95rem,1.15vw,1.0625rem)] leading-[1.15] tracking-[-0.03em]">
       <p className="text-black">{title}</p>
       <p className="shrink-0 text-[#6e6e6e]">{year}</p>
     </div>
@@ -406,6 +437,21 @@ const ProjectCard = ({ href, title, year, ratio, Art, order }) => (
 const COLUMNS = [0, 1].map((c) =>
   PROJECTS.map((p, i) => ({ ...p, order: i })).filter((_, i) => i % 2 === c),
 )
+
+/* The two columns of project cards, shared with the landing page. */
+export function WorkGrid() {
+  return (
+    <div className="flex flex-col gap-[48px] md:flex-row md:items-start md:gap-[clamp(16px,1.6vw,24px)]">
+      {COLUMNS.map((col, c) => (
+        <div key={c} className="contents md:flex md:flex-1 md:flex-col md:gap-[56px]">
+          {col.map((p) => (
+            <ProjectCard key={p.href} {...p} />
+          ))}
+        </div>
+      ))}
+    </div>
+  )
+}
 
 /* The page gutter, shared by <main> and the sheet that grows out past it. */
 const GUTTER = 'clamp(16px,2.08vw,30px)'
@@ -570,6 +616,10 @@ function useSplash(heroRef, headRef, sheetRef) {
       // The bar's full size, and how far it sits above the screen's middle.
       const bar = pill.getBoundingClientRect()
       const toMiddle = window.innerHeight / 2 - (bar.top + bar.height / 2)
+      // The bar sits top left: centre the clover alone, then the whole bar
+      // as it grows, before it goes back to its corner.
+      const centreClosed = window.innerWidth / 2 - (bar.left + bar.height / 2)
+      const centreOpen = window.innerWidth / 2 - (bar.left + bar.width / 2)
       // Just the clover: its left padding on both sides, square.
       const closed = bar.height
       // Even space either side of the clover while the box is closed.
@@ -577,7 +627,7 @@ function useSplash(heroRef, headRef, sheetRef) {
       const padLeft = getComputedStyle(pill).paddingLeft
       const centred = (closed - clover.offsetWidth) / 2 - border
 
-      gsap.set(header, { y: toMiddle })
+      gsap.set(header, { x: centreClosed, y: toMiddle })
       gsap.set(pill, { width: closed, paddingLeft: centred, paddingRight: 0, overflow: 'hidden' })
       gsap.set([links, ...pieces, ...around], { autoAlpha: 0 })
       gsap.set(pill, { autoAlpha: 0, scale: 0.6 })
@@ -611,6 +661,7 @@ function useSplash(heroRef, headRef, sheetRef) {
 
       // 2. The bar grows out of it, and the line spreads into place.
       tl.to(pill, { width: bar.width, duration: 0.8, ease: 'power3.inOut' }, 1.5)
+        .to(header, { x: centreOpen, duration: 0.8, ease: 'power3.inOut' }, 1.5)
         .to(pill, { paddingLeft: padLeft, duration: 0.8, ease: 'power3.inOut' }, 1.5)
         .set(pill, { paddingRight: '' }, 1.5)
         .fromTo(
@@ -621,7 +672,7 @@ function useSplash(heroRef, headRef, sheetRef) {
         )
 
       // 3. Up to the top.
-      tl.to(header, { y: 0, duration: 0.9, ease: 'power3.inOut' }, 3.1)
+      tl.to(header, { x: 0, y: 0, duration: 0.9, ease: 'power3.inOut' }, 3.1)
 
       // 4. The scrapbook: each piece lifted, turned and shadowed, then pressed
       //    flat; the stamp comes down hard and the page gives a little.
@@ -800,15 +851,7 @@ export default function HomeNext() {
           className="absolute top-[26px] left-1/2 h-[5px] w-[150px] -translate-x-1/2 rounded-[31px] bg-[#d9d9d9]"
         />
 
-        <div className="flex flex-col gap-[48px] md:flex-row md:items-start md:gap-[clamp(16px,1.6vw,24px)]">
-          {COLUMNS.map((col, c) => (
-            <div key={c} className="contents md:flex md:flex-1 md:flex-col md:gap-[56px]">
-              {col.map((p) => (
-                <ProjectCard key={p.href} {...p} />
-              ))}
-            </div>
-          ))}
-        </div>
+        <WorkGrid />
 
         <Footer inset />
       </section>
