@@ -178,7 +178,7 @@ export default function HomeLanding() {
         id="work"
         data-splash-hide
         aria-labelledby="work-title"
-        className="bg-noise relative z-10 pt-[clamp(32px,3vw,48px)] pb-[clamp(48px,6vw,80px)]"
+        className="bg-noise relative z-10 pt-[clamp(32px,3vw,48px)]"
         style={{ marginInline: `calc(-1 * ${GUTTER})`, paddingInline: GUTTER }}
       >
         {/* No hard edge where the work meets the hero: the work's own paper
