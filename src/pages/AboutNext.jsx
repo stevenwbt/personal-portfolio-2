@@ -3,7 +3,6 @@ import { createPortal } from 'react-dom'
 import gsap from 'gsap'
 import { ScrollSmoother } from 'gsap/ScrollSmoother'
 import Footer from '../components/Footer'
-import ImageAccordion from '../components/ImageAccordion'
 import portrait from '../assets/about-next/passport.webp'
 import sparkler from '../assets/about-next/sparkler.png'
 import poodle from '../assets/about-next/poodle.png'
@@ -18,8 +17,8 @@ import singing from '../assets/about-next/singing.webp'
   Served at /about with the homepage's top bar.
 
   Top: who I am, in the version written for whoever's reading (picked in the
-  READ THIS AS chips under the heading). Middle: the photos, as an image
-  accordion. Bottom: the timeline in five columns.
+  READ THIS AS chips under the heading). Middle: a loose collage of photos, right
+  aligned. Bottom: the timeline in five columns.
 */
 
 const GUTTER = 'clamp(16px,2.08vw,30px)'
@@ -69,48 +68,98 @@ const AUDIENCES = [
 ]
 
 /*
-  The photos, in the accordion's order. `note` is the caption shown when a
-  photo is opened (hovered or focused); `colour` keeps it out of greyscale.
+  The collage, at the frame's own placement. Every box is a percentage of the
+  collage (596 × 485 at 1440), so it scales as one piece. `group` and `label`
+  put each photo in a column of the list beside the collage; `note` is the
+  longer caption, read out to screen readers.
 */
 const PHOTOS = [
   {
     src: portrait,
+    x: 0,
+    y: 4.7,
+    w: 27.7,
+    h: 39,
     colour: true,
+    group: 'me',
+    label: 'me now',
     note: 'Hi, that’s me!',
     alt: 'Passport-style photo of Steven in a dark sweater, in black and white against a lime green backdrop',
   },
   {
     src: sparkler,
+    x: 30.4,
+    y: 0,
+    w: 23.8,
+    h: 27.6,
+    group: 'me',
+    label: 'me then',
     note: 'Playing fireworks at my grandma’s house',
     alt: 'Steven as a small child holding a lit sparkler',
   },
   {
     src: poodle,
+    x: 55.5,
+    y: 0,
+    w: 23,
+    h: 27.6,
+    group: 'me',
+    label: 'my dog',
     note: 'Maple, my cute gray poodle!',
     alt: 'Maple, a toy poodle with a bow, sitting on a table',
   },
   {
     src: badminton,
+    x: 30.4,
+    y: 29.3,
+    w: 27.9,
+    h: 24.1,
+    group: 'like',
+    label: 'badminton',
     note: 'Been playing badminton since I was 9 (almost trained professionally)',
     alt: 'Steven mid-smash on an indoor badminton court',
   },
   {
     src: huddle,
+    x: 59.6,
+    y: 29.3,
+    w: 26.7,
+    h: 24.1,
+    group: 'like',
+    label: 'adventures',
     note: 'Love adventures and outdoors',
     alt: 'Five friends in ski helmets huddled in a circle, seen from below',
   },
   {
     src: friends,
+    x: 6.2,
+    y: 45.4,
+    w: 22,
+    h: 40.4,
+    group: 'like',
+    label: 'friends',
     note: 'Friends!',
     alt: 'A group of friends posing on the grass under tall evergreens',
   },
   {
     src: perfume,
+    x: 30.4,
+    y: 55.4,
+    w: 36.2,
+    h: 44.6,
+    group: 'like',
+    label: 'perfumes',
     note: 'I make perfumes on the side, currently building my own fragrance label',
     alt: 'Measuring fragrance oil into a glass bottle on a digital scale, surrounded by small vials',
   },
   {
     src: singing,
+    x: 68,
+    y: 55.4,
+    w: 32,
+    h: 32.8,
+    group: 'like',
+    label: 'singing',
     note: 'Singing covers with friends',
     alt: 'Steven singing into a microphone beside a friend on keys and another on guitar',
   },
@@ -253,67 +302,87 @@ function Intro() {
 }
 
 /*
-  The photos. On wide screens, an image accordion across the page (see
-  ImageAccordion): every photo a slice, the one under the pointer or focus
-  opening while the rest make room, greyscale until it's open (the portrait
-  stays in colour). Below 768px, where there's no pointer to open them, the
-  same photos fall into a plain two-column grid.
+  The photos and their list. On wide screens the list sits on the left, its
+  two groups stacked (A little about me, then I like), and the collage on the
+  right, in its fixed arrangement. Below 768px the list sits above a plain
+  two-column grid.
+
+  The two are linked: hover a photo and its line turns green; hover, focus or
+  click a line and its photo comes into colour (every photo but the portrait
+  is greyscale otherwise). A click pins the line, so it works on touch too,
+  and a second click lets it go.
 */
+const LIST = [
+  { group: 'me', title: 'A little about me' },
+  { group: 'like', title: 'I like' },
+]
+
 function Collage({ sectionRef }) {
-  // The open photo's caption, above the photos on the left: its number in the
-  // row (01, 02…), then the note, in grey mono. It keeps its last text while
-  // fading out, so it doesn't blank mid-fade.
-  const [note, setNote] = useState({ text: '', on: false })
-  const show = (p) => {
-    const n = String(PHOTOS.indexOf(p) + 1).padStart(2, '0')
-    setNote({ text: `${n}. ${p.note}`, on: true })
-  }
-  const hide = () => setNote((n) => ({ ...n, on: false }))
+  const [hover, setHover] = useState(null)
+  const [pinned, setPinned] = useState(null)
+  const active = hover ?? pinned
 
   return (
-    <section ref={sectionRef} aria-label="Photos" className="relative mt-[clamp(64px,6vw,88px)]">
-      <p
-        aria-hidden="true"
-        className={`pointer-events-none absolute -top-[2em] left-0 z-10 w-max max-w-full font-mono text-[13px] leading-[1.2] tracking-[0.01em] text-[#8a8a8a] transition-opacity duration-200 ${note.on ? 'opacity-100' : 'opacity-0'}`}
-      >
-        {note.text}
-      </p>
-
-      {/* Wide screens: the accordion. `open` is turned up from the default
-          50 because eight photos share the strip rather than five, and at 50
-          the open one would still be too narrow to show its picture. */}
-      <div className="hidden md:block">
-        <ImageAccordion
-          pics={PHOTOS}
-          open={70}
-          reach={35}
-          bounce={10}
-          gap={8}
-          width="100%"
-          height="clamp(320px, 34vw, 500px)"
-          onOpen={(p) => (p ? show(p) : hide())}
-          className="acc--mono"
-        />
+    <section
+      ref={sectionRef}
+      aria-label="Photos"
+      className="mt-[clamp(40px,4vw,56px)] md:flex md:items-start md:justify-between md:gap-[clamp(24px,4vw,64px)]"
+    >
+      <div className="flex flex-col gap-[clamp(28px,3vw,40px)] md:max-w-[360px] md:flex-1">
+        {LIST.map((col) => (
+          <div key={col.group}>
+            <h2 className="mb-[8px] font-mono text-[12px] leading-none tracking-[0.02em] text-black uppercase">
+              {col.title}
+            </h2>
+            <ul>
+              {PHOTOS.filter((p) => p.group === col.group).map((p) => (
+                <li key={p.src}>
+                  <button
+                    type="button"
+                    aria-pressed={pinned === p.src}
+                    onPointerEnter={() => setHover(p.src)}
+                    onPointerLeave={() => setHover(null)}
+                    onFocus={() => setHover(p.src)}
+                    onBlur={() => setHover(null)}
+                    onClick={() => setPinned((v) => (v === p.src ? null : p.src))}
+                    className={`w-full cursor-pointer py-[5px] text-left font-sans text-[14px] leading-[1.2] tracking-[-0.01em] transition-colors duration-200 outline-none focus-visible:underline ${
+                      active === p.src ? 'text-[#3f7a08]' : 'text-black'
+                    }`}
+                  >
+                    {p.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
 
-      {/* Phones: the same photos, two to a row. */}
-      <div className="grid grid-cols-2 gap-2 md:hidden">
+      <div className="mt-[clamp(28px,4vw,40px)] grid grid-cols-2 gap-2 md:relative md:mt-0 md:block md:aspect-[596/485] md:w-[min(100%,max(430px,43.2%))] md:shrink-0">
         {PHOTOS.map((p) => (
           <figure
             key={p.src}
             tabIndex={0}
-            onMouseEnter={() => show(p)}
-            onMouseLeave={hide}
-            onFocus={() => show(p)}
-            onBlur={hide}
-            className="group relative aspect-[4/3] min-w-0 overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-ink"
+            onPointerEnter={() => setHover(p.src)}
+            onPointerLeave={() => setHover(null)}
+            onFocus={() => setHover(p.src)}
+            onBlur={() => setHover(null)}
+            style={{
+              '--x': `${p.x}%`,
+              '--y': `${p.y}%`,
+              '--w': `${p.w}%`,
+              '--h': `${p.h}%`,
+            }}
+            className="relative aspect-[4/3] min-w-0 overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-ink md:absolute md:top-(--y) md:left-(--x) md:aspect-auto md:h-(--h) md:w-(--w)"
           >
             <img
               src={p.src}
               alt={p.alt}
               decoding="async"
               draggable="false"
-              className={`block size-full object-cover transition-[filter] duration-300 ${p.colour ? '' : 'grayscale group-hover:grayscale-0 group-focus-visible:grayscale-0'}`}
+              className={`block size-full object-cover transition-[filter] duration-300 ${
+                p.colour || active === p.src ? '' : 'grayscale'
+              }`}
             />
             <figcaption className="sr-only">{p.note}</figcaption>
           </figure>
