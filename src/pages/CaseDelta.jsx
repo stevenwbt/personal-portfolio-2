@@ -1,6 +1,6 @@
 import CaseLayout from '../components/case/CaseLayout'
-import { Body, Callout, Eyebrow, Figure, H2, NumberedCard } from '../components/case/parts'
-import { FRICTIONS, IMAGES, META, PHASES, SECTIONS } from '../data/case-delta'
+import { Body, Callout, Eyebrow, Figure, H2 } from '../components/case/parts'
+import { IMAGES, META, PHASES, SECTIONS } from '../data/case-delta'
 
 export default function CaseDelta() {
   return (
@@ -41,13 +41,11 @@ export default function CaseDelta() {
           line, the old flow&rsquo;s repeated steps got harder to ignore.
         </Body>
 
-        <dl className="case-block space-y-3">
-          {FRICTIONS.map((f) => (
-            <NumberedCard key={f.n} n={f.n} title={f.title}>
-              {f.body}
-            </NumberedCard>
-          ))}
-        </dl>
+        <Figure
+          src={IMAGES.problems}
+          alt="The four frictions: redundant steps across the flow; no sense of where you are; new products, but old structure; and two user types with one unclear path."
+          className="rounded-lg"
+        />
 
         <Callout label="Design question">
           <Body>
@@ -66,13 +64,17 @@ export default function CaseDelta() {
           the one before it.
         </Body>
 
-        <dl className="case-block space-y-3">
+        {/* The five phases as a grid of green-outlined cards, each only as
+            tall as its text. */}
+        <ol className="case-block grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {PHASES.map((p) => (
-            <NumberedCard key={p.n} n={p.n} title={p.title}>
-              {p.body}
-            </NumberedCard>
+            <li key={p.n} className="border border-[#34a853] px-5 py-5">
+              <span className="font-mono text-[0.78rem] text-ink-mute">{p.n}</span>
+              <h3 className="mt-3 text-[1.15rem] leading-tight font-medium">{p.title}</h3>
+              <Body className="mt-1">{p.body}</Body>
+            </li>
           ))}
-        </dl>
+        </ol>
 
         <Callout label="The brief">
           <Body>
@@ -118,8 +120,8 @@ export default function CaseDelta() {
         <Callout label="Thank you">
           <Body>
             I&rsquo;m grateful I got to work alongside designers, PMs, engineers and everyone else
-            who shaped this project. A special thank you to my mentors, Jessie Brown (Designer) and
-            Kimberly Lum (UX Marketing Manager). Lots of lessons, lots of caffeine, and a great
+            who shaped this project. A special thank you to my mentors, Vigo Mak (Senior UI Engineer),
+            Jessie Brown (Designer) and Kimberly Lum (UX Marketing Manager). Lots of lessons, lots of caffeine, and a great
             summer in Seattle.
           </Body>
         </Callout>

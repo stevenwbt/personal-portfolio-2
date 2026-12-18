@@ -4,6 +4,7 @@ import mobbinDate from '../assets/loopsen/mobbin-date.png'
 import mobbinReview from '../assets/loopsen/mobbin-review.png'
 import cooking from '../assets/home2/loopsen-thumb.webp'
 import hero from '../assets/loopsen/hero.webp'
+import problem from '../assets/loopsen/problem.png'
 import {
   AI_RULES,
   BUILD_CHANGES,
@@ -17,7 +18,6 @@ import {
   NEXT,
   OUTCOMES,
   PRINCIPLES,
-  PROBLEM_SIDES,
   SECTIONS,
   STACK,
   TESTING,
@@ -155,28 +155,6 @@ const Header = () => (
         </div>
       ))}
     </dl>
-  </div>
-)
-
-/* Two bordered cards, the user's side and the business's. */
-const ProblemSides = () => (
-  <div className="case-block space-y-5">
-    {PROBLEM_SIDES.map((s, i) => (
-      <div
-        key={s.label}
-        className={`space-y-5 border border-[#d9d9d9] p-5 ${i ? CORNER.right : CORNER.left}`}
-      >
-        <Label>{s.label}</Label>
-        <div className="space-y-[10px]">
-          <p className={CARD_TITLE}>{s.title}</p>
-          <div className={`${LEAD}`}>
-            {s.body.map((line) => (
-              <p key={line}>{line}</p>
-            ))}
-          </div>
-        </div>
-      </div>
-    ))}
   </div>
 )
 
@@ -338,7 +316,13 @@ export default function CaseLoopsen() {
         <Intro label="Problem" title="By the next morning, your work contexts are gone.">
           People end the day with half-finished work in their heads and nowhere easy to put it.
         </Intro>
-        <ProblemSides />
+        <img
+          src={problem}
+          alt="For the business: easy to adopt, harder to retain. For the people: tasks are saved but the context is lost."
+          loading="lazy"
+          decoding="async"
+          className="case-block w-full rounded-[10px]"
+        />
       </section>
 
       <HowMightWe />

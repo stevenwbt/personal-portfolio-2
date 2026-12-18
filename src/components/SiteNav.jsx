@@ -46,8 +46,14 @@ const goToWork = (e) => {
 const linkStyle =
   'shrink-0 rounded-[4px] transition-colors duration-150 hover:text-[#8a8a8a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111] aria-[current=page]:text-[#3f7a08] aria-[current=page]:hover:text-[#3f7a08]'
 
-/* Which link is the page you're on: the homepage is the work. */
-const CURRENT = { '/': 'work', '/about': 'about', '/playground': 'playground' }
+/* Which link is the page you're on: the homepage and the case studies are
+   the work, the playground's projects the playground. */
+const currentLink = (path) => {
+  if (path === '/' || path.startsWith('/work/')) return 'work'
+  if (path.startsWith('/about')) return 'about'
+  if (path.startsWith('/playground')) return 'playground'
+  return undefined
+}
 
 /*
   The top bar: top left, white, a hairline border,
@@ -86,28 +92,23 @@ function useScrollSpin(spinRef) {
 }
 
 /*
-  `wide`: the landing page's variant, from Figma "PORTFOLIO" (node 638:3672).
-  The bar spans the page between the gutters and the links spread evenly
-  across it.
+  The site's one bar, on every page, from Figma "PORTFOLIO" (node 638:3672).
+  It spans the page between the gutters and the links spread evenly across it.
 */
-export default function SiteNav({ wide = false }) {
+export default function SiteNav() {
   const spinRef = useRef(null)
   useScrollSpin(spinRef)
-  const current = CURRENT[window.location.pathname]
+  const current = currentLink(window.location.pathname)
 
   return (
     <header
       data-home-nav
-      className={`pointer-events-none fixed inset-x-0 top-4 z-40 px-4 md:top-[calc(40*var(--u))] ${
-        wide ? 'md:px-[clamp(16px,2.08vw,30px)]' : 'md:px-[calc(72*var(--u))]'
-      }`}
+      className="pointer-events-none fixed inset-x-0 top-4 z-40 px-4 md:top-[calc(40*var(--u))] md:px-[clamp(16px,2.08vw,30px)]"
     >
       <nav
         aria-label="Main"
         data-nav-pill
-        className={`pointer-events-auto relative flex max-w-full items-center gap-[clamp(12px,1.6vw,22px)] overflow-hidden rounded-[8px] border border-[#ededed] bg-white px-[8px] py-[7px] ${
-          wide ? 'w-full' : 'w-fit'
-        }`}
+        className="pointer-events-auto relative flex w-full max-w-full items-center gap-[clamp(12px,1.6vw,22px)] overflow-hidden rounded-[8px] border border-[#ededed] bg-white px-[8px] py-[7px]"
       >
         {/* The way home, from any page; on the homepage, back to the top. */}
         <Link
@@ -128,9 +129,7 @@ export default function SiteNav({ wide = false }) {
         </Link>
         <ul
           data-nav-links
-          className={`flex min-w-0 items-center gap-[clamp(12px,1.6vw,22px)] pr-[4px] font-mono text-[12px] leading-none tracking-[-0.01em] text-black uppercase ${
-            wide ? 'flex-1 justify-around' : ''
-          }`}
+          className="flex min-w-0 flex-1 items-center justify-around gap-[clamp(12px,1.6vw,22px)] pr-[4px] font-mono text-[12px] leading-none tracking-[-0.01em] text-black uppercase"
         >
           {LINKS.map((l) => (
             <li key={l.label} className="flex">

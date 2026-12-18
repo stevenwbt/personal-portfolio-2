@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import gsap from 'gsap'
 import { ScrollSmoother } from 'gsap/ScrollSmoother'
 import Footer from '../components/Footer'
+import ImageAccordion from '../components/ImageAccordion'
 import portrait from '../assets/about-next/passport.webp'
 import sparkler from '../assets/about-next/sparkler.png'
 import poodle from '../assets/about-next/poodle.png'
@@ -17,8 +18,8 @@ import singing from '../assets/about-next/singing.webp'
   Served at /about with the homepage's top bar.
 
   Top: who I am, in the version written for whoever's reading (picked in the
-  READ THIS AS chips under the heading). Middle: a loose collage of photos, right
-  aligned. Bottom: the timeline in five columns.
+  READ THIS AS chips under the heading). Middle: the photos, as an image
+  accordion. Bottom: the timeline in five columns.
 */
 
 const GUTTER = 'clamp(16px,2.08vw,30px)'
@@ -68,81 +69,48 @@ const AUDIENCES = [
 ]
 
 /*
-  The collage, at the frame's own placement. Every box is a percentage of the
-  collage (596 × 485 at 1440), so it scales as one piece. `note` is the
-  caption shown when a photo is hovered or focused.
+  The photos, in the accordion's order. `note` is the caption shown when a
+  photo is opened (hovered or focused); `colour` keeps it out of greyscale.
 */
 const PHOTOS = [
   {
     src: portrait,
-    x: 0,
-    y: 4.7,
-    w: 27.7,
-    h: 39,
     colour: true,
     note: 'Hi, that’s me!',
     alt: 'Passport-style photo of Steven in a dark sweater, in black and white against a lime green backdrop',
   },
   {
     src: sparkler,
-    x: 30.4,
-    y: 0,
-    w: 23.8,
-    h: 27.6,
     note: 'Playing fireworks at my grandma’s house',
     alt: 'Steven as a small child holding a lit sparkler',
   },
   {
     src: poodle,
-    x: 55.5,
-    y: 0,
-    w: 23,
-    h: 27.6,
     note: 'Maple, my cute gray poodle!',
     alt: 'Maple, a toy poodle with a bow, sitting on a table',
   },
   {
     src: badminton,
-    x: 30.4,
-    y: 29.3,
-    w: 27.9,
-    h: 24.1,
     note: 'Been playing badminton since I was 9 (almost trained professionally)',
     alt: 'Steven mid-smash on an indoor badminton court',
   },
   {
     src: huddle,
-    x: 59.6,
-    y: 29.3,
-    w: 26.7,
-    h: 24.1,
     note: 'Love adventures and outdoors',
     alt: 'Five friends in ski helmets huddled in a circle, seen from below',
   },
   {
     src: friends,
-    x: 6.2,
-    y: 45.4,
-    w: 22,
-    h: 40.4,
     note: 'Friends!',
     alt: 'A group of friends posing on the grass under tall evergreens',
   },
   {
     src: perfume,
-    x: 30.4,
-    y: 55.4,
-    w: 36.2,
-    h: 44.6,
     note: 'I make perfumes on the side, currently building my own fragrance label',
     alt: 'Measuring fragrance oil into a glass bottle on a digital scale, surrounded by small vials',
   },
   {
     src: singing,
-    x: 68,
-    y: 55.4,
-    w: 32,
-    h: 32.8,
     note: 'Singing covers with friends',
     alt: 'Steven singing into a microphone beside a friend on keys and another on guitar',
   },
@@ -197,7 +165,13 @@ function Intro() {
       gsap.fromTo(
         els,
         { opacity: 0, y: 6 },
-        { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out', clearProps: 'opacity,transform' },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.45,
+          ease: 'power2.out',
+          clearProps: 'opacity,transform',
+        },
       )
   }
 
@@ -236,10 +210,7 @@ function Intro() {
         aria-labelledby="read-as"
         className="mt-[clamp(14px,1.3vw,20px)] flex flex-wrap items-center gap-x-[18px] gap-y-2"
       >
-        <p
-          id="read-as"
-          className="font-mono text-[13px] leading-none tracking-[0.02em] text-[#8a8a8a] uppercase"
-        >
+        <p id="read-as" className="font-mono text-[13px] leading-none tracking-[0.02em] text-[#8a8a8a] uppercase">
           Read this as
         </p>
         <ul className="flex flex-wrap gap-[10px]">
@@ -282,33 +253,51 @@ function Intro() {
 }
 
 /*
-  The collage. On wide screens it's a fixed arrangement, right aligned, each
-  photo greyscale until hovered (the portrait stays in colour). Below 768px
-  the same photos fall into a plain two-column grid.
+  The photos. On wide screens, an image accordion across the page (see
+  ImageAccordion): every photo a slice, the one under the pointer or focus
+  opening while the rest make room, greyscale until it's open (the portrait
+  stays in colour). Below 768px, where there's no pointer to open them, the
+  same photos fall into a plain two-column grid.
 */
 function Collage({ sectionRef }) {
-  // The hovered photo's caption. On wide screens it sits to the left of the
-  // whole collage, level with the middle of the hovered photo; on phones,
-  // above the grid. It keeps its last text and place while fading out, so it
-  // doesn't blank or jump mid-fade.
-  const [note, setNote] = useState({ text: '', on: false, y: 0 })
-  const show = (p) => setNote({ text: p.note, on: true, y: p.y + p.h / 2 })
+  // The open photo's caption, above the photos on the left: its number in the
+  // row (01, 02…), then the note, in grey mono. It keeps its last text while
+  // fading out, so it doesn't blank mid-fade.
+  const [note, setNote] = useState({ text: '', on: false })
+  const show = (p) => {
+    const n = String(PHOTOS.indexOf(p) + 1).padStart(2, '0')
+    setNote({ text: `${n}. ${p.note}`, on: true })
+  }
   const hide = () => setNote((n) => ({ ...n, on: false }))
 
   return (
-    <section
-      ref={sectionRef}
-      aria-label="Photos"
-      className="relative mt-[clamp(40px,4vw,56px)] md:ml-auto md:w-[min(100%,max(430px,43.2%))]"
-    >
+    <section ref={sectionRef} aria-label="Photos" className="relative mt-[clamp(64px,6vw,88px)]">
       <p
         aria-hidden="true"
-        style={{ '--ny': `${note.y}%` }}
-        className={`pointer-events-none absolute -top-[2.4em] left-0 z-10 w-max max-w-full bg-clover px-[0.7em] py-[0.45em] text-[13px] leading-[1.2] tracking-[-0.01em] text-black transition-opacity duration-200 md:top-(--ny) md:right-[calc(100%+clamp(10px,1vw,16px))] md:left-auto md:max-w-[240px] md:-translate-y-1/2 ${note.on ? 'opacity-100' : 'opacity-0'}`}
+        className={`pointer-events-none absolute -top-[2em] left-0 z-10 w-max max-w-full font-mono text-[13px] leading-[1.2] tracking-[0.01em] text-[#8a8a8a] transition-opacity duration-200 ${note.on ? 'opacity-100' : 'opacity-0'}`}
       >
         {note.text}
       </p>
-      <div className="grid grid-cols-2 gap-2 md:block md:aspect-[596/485] md:w-full">
+
+      {/* Wide screens: the accordion. `open` is turned up from the default
+          50 because eight photos share the strip rather than five, and at 50
+          the open one would still be too narrow to show its picture. */}
+      <div className="hidden md:block">
+        <ImageAccordion
+          pics={PHOTOS}
+          open={70}
+          reach={35}
+          bounce={10}
+          gap={8}
+          width="100%"
+          height="clamp(320px, 34vw, 500px)"
+          onOpen={(p) => (p ? show(p) : hide())}
+          className="acc--mono"
+        />
+      </div>
+
+      {/* Phones: the same photos, two to a row. */}
+      <div className="grid grid-cols-2 gap-2 md:hidden">
         {PHOTOS.map((p) => (
           <figure
             key={p.src}
@@ -317,13 +306,7 @@ function Collage({ sectionRef }) {
             onMouseLeave={hide}
             onFocus={() => show(p)}
             onBlur={hide}
-            style={{
-              '--x': `${p.x}%`,
-              '--y': `${p.y}%`,
-              '--w': `${p.w}%`,
-              '--h': `${p.h}%`,
-            }}
-            className="group relative aspect-[4/3] min-w-0 overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-ink md:absolute md:top-(--y) md:left-(--x) md:aspect-auto md:h-(--h) md:w-(--w)"
+            className="group relative aspect-[4/3] min-w-0 overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-ink"
           >
             <img
               src={p.src}
@@ -340,29 +323,36 @@ function Collage({ sectionRef }) {
   )
 }
 
+/*
+  The timeline, under a heading in the same style as the homepage's
+  "Selected work": a hairline, then small mono caps with the years on the right.
+*/
 function Timeline({ listRef }) {
   return (
-    <ol
-      ref={listRef}
-      id="experience"
-      aria-label="Experience"
-      className="mt-[clamp(64px,8vw,120px)] grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:flex lg:justify-between"
-    >
-      {TIMELINE.map((t) => (
-        <li key={t.org} className="text-[16px] leading-[1.05] tracking-[-0.01em]">
-          <p className="font-mono text-[15px] tracking-[0.01em] text-[#77cf10]">{t.when}</p>
-          <p className="mt-[6px] text-black">{t.org}</p>
-          <p className="mt-[8px] text-[#a6a6a6]">
-            {t.lines.map((l, i) => (
-              <span key={l}>
-                {i > 0 && <br />}
-                {l}
-              </span>
-            ))}
-          </p>
-        </li>
-      ))}
-    </ol>
+    <section id="experience" aria-labelledby="experience-title" className="mt-[clamp(64px,8vw,120px)]">
+      <div className="mb-[clamp(24px,2.6vw,40px)] flex items-baseline justify-between border-t border-[#ededed] pt-[14px] font-mono text-[12px] leading-none tracking-[-0.01em] uppercase">
+        <h2 id="experience-title" className="text-black">
+          Work experience
+        </h2>
+        <p className="text-[#9a9a9a]">2022 — 2026</p>
+      </div>
+      <ol ref={listRef} className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:flex lg:justify-between">
+        {TIMELINE.map((t) => (
+          <li key={t.org} className="text-[16px] leading-[1.05] tracking-[-0.01em]">
+            <p className="font-mono text-[15px] tracking-[0.01em] text-[#77cf10]">{t.when}</p>
+            <p className="mt-[6px] text-black">{t.org}</p>
+            <p className="mt-[8px] text-[#a6a6a6]">
+              {t.lines.map((l, i) => (
+                <span key={l}>
+                  {i > 0 && <br />}
+                  {l}
+                </span>
+              ))}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </section>
   )
 }
 
@@ -381,8 +371,7 @@ function ExperienceCue({ collageRef, timelineRef }) {
   useEffect(() => {
     const seen = { collage: false, timeline: false }
     const io = new IntersectionObserver((entries) => {
-      for (const e of entries)
-        seen[e.target === collageRef.current ? 'collage' : 'timeline'] = e.isIntersecting
+      for (const e of entries) seen[e.target === collageRef.current ? 'collage' : 'timeline'] = e.isIntersecting
       setShown(seen.collage && !seen.timeline)
     })
     if (collageRef.current) io.observe(collageRef.current)
@@ -417,10 +406,7 @@ export default function AboutNext() {
   const collageRef = useRef(null)
   const timelineRef = useRef(null)
   return (
-    <main
-      className="bg-noise pt-[clamp(96px,7.4vw,106px)] font-sans"
-      style={{ paddingInline: GUTTER }}
-    >
+    <main className="bg-noise pt-[clamp(96px,7.4vw,106px)] font-sans" style={{ paddingInline: GUTTER }}>
       <Intro />
       <Collage sectionRef={collageRef} />
       <Timeline listRef={timelineRef} />

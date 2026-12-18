@@ -1,16 +1,20 @@
-import gui from '../assets/google/gui.jpg'
+import run from '../assets/google/vidar-run.mp4'
+import runPoster from '../assets/google/vidar-run-poster.jpg'
+import review from '../assets/google/vidar-review.mp4'
+import reviewPoster from '../assets/google/vidar-review-poster.jpg'
 import pipeline from '../assets/google/pipeline.gif'
 import pipelineStill from '../assets/google/pipeline-still.jpg'
 import bereal from '../assets/google/bereal.jpg'
 import hero from '../assets/google/hero.jpg'
 import workflow from '../assets/google/workflow.jpg'
 
-export const IMAGES = { hero, bereal, gui, workflow, pipeline, pipelineStill }
+export const IMAGES = { hero, bereal, workflow, pipeline, pipelineStill, run, runPoster, review, reviewPoster }
 
 export const SECTIONS = [
   { id: 'overview', label: 'Overview' },
   { id: 'problem', label: 'Problem' },
   { id: 'design-process', label: 'Design Process' },
+  { id: 'design', label: 'Design' },
   { id: 'reflection', label: 'Reflection' },
 ]
 
@@ -61,33 +65,15 @@ export const METRICS = [
   { title: 'Manual handcheck', body: 'Human verification of patch correctness', span: 5 },
 ]
 
-export const PRINCIPLES = [
-  {
-    n: '01',
-    title: 'Transparency',
-    body: 'Each stage surfaced what the system was doing and why: the CVE being processed, conflict type detected, model selected, strategy applied. Nothing happened off-screen.',
-  },
-  {
-    n: '02',
-    title: 'Familiar workflow',
-    body: 'The stepper followed the steps engineers already took when porting a patch by hand, so there was nothing new to learn.',
-  },
-  {
-    n: '03',
-    title: 'Always oriented',
-    body: 'A progress indicator at each card showed the exact step (4 of 8, 5 of 8) with status colors and timing, so engineers always knew what had finished, what was running, and what was next.',
-  },
-]
-
 export const PIVOT = [
   {
-    label: 'What we built',
-    title: 'A GUI stepper',
-    body: 'Checked every box. Transparent, familiar, always oriented. Engineers still had to leave their terminal to use it.',
+    label: 'Primary',
+    title: 'A CLI',
+    body: 'The same pipeline and the same transparency, inside the terminal engineers already work in. No context switch to get started.',
   },
   {
-    label: 'What shipped',
-    title: 'A CLI',
-    body: 'Same pipeline and the same transparency, inside the terminal they already worked in. That friction went away.',
+    label: 'Secondary prototype',
+    title: 'The GUI stepper',
+    body: 'Kept alongside the CLI, for anyone who would rather see every stage and the whole run laid out visually.',
   },
 ]

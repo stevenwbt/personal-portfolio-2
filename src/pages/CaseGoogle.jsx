@@ -1,4 +1,5 @@
 import CaseLayout from '../components/case/CaseLayout'
+import Clip from '../components/case/Clip'
 import {
   Body,
   Callout,
@@ -6,7 +7,6 @@ import {
   Figure,
   H2,
   MotionFigure,
-  NumberedCard,
 } from '../components/case/parts'
 import {
   IMAGES,
@@ -14,10 +14,12 @@ import {
   METRICS,
   PIPELINE_STAGES,
   PIVOT,
-  PRINCIPLES,
   PROBLEM_STATS,
   SECTIONS,
 } from '../data/case-google'
+
+// The project's marketing site.
+const MARKETING_URL = 'https://ceteras-vidar.framer.website'
 
 export default function CaseGoogle() {
   return (
@@ -44,6 +46,15 @@ export default function CaseGoogle() {
           easy to get wrong, so we built a system that uses LLMs and agentic workflows to handle the
           parts engineers used to fix by hand.
         </Body>
+        {/* Same pill as Loopsen's "Try the live app". */}
+        <a
+          href={MARKETING_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="case-block inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 font-mono text-[0.72rem] tracking-[0.1em] text-page uppercase transition-opacity duration-200 hover:opacity-80"
+        >
+          Visit the marketing site <span aria-hidden="true">&#8599;</span>
+        </a>
       </section>
 
       {/* ── Problem ── */}
@@ -176,31 +187,53 @@ export default function CaseGoogle() {
         </div>
       </section>
 
-      {/* ── Principles ── */}
-      <section className="case-section">
-        <H2>Three principles behind every screen.</H2>
+      {/* ── Design ── */}
+      <section id="design" className="case-section scroll-mt-32">
+        <Eyebrow>Design</Eyebrow>
+        <H2>From run progress to patch review.</H2>
+        <Body>
+          The GUI gives engineers one place to track a patching run, see which patches need
+          review, and inspect proposed changes.
+        </Body>
 
-        <Figure
-          src={IMAGES.gui}
-          alt="The GUI stepper: one card per stage, beside the patch diff"
-          className="rounded-lg"
-        />
+        <div className="case-block">
+          <Clip
+            src={IMAGES.run}
+            poster={IMAGES.runPoster}
+            ratio="16 / 9"
+            label="A Vidar run: the pipeline's stages check off one by one while the AI resolves a patch, and patches that need review collect below with their confidence and test results"
+            className="rounded-lg"
+          />
+        </div>
 
-        <dl className="case-block space-y-3">
-          {PRINCIPLES.map((p) => (
-            <NumberedCard key={p.n} n={p.n} title={p.title}>
-              {p.body}
-            </NumberedCard>
-          ))}
-        </dl>
+        <Body>
+          Patches enter the review queue while the run continues. Severity, model confidence, and
+          test results help engineers decide what to review first.
+        </Body>
+
+        <div className="case-block">
+          <Clip
+            src={IMAGES.review}
+            poster={IMAGES.reviewPoster}
+            ratio="16 / 9"
+            label="Reviewing a patch in Vidar: the engineer leaves a comment on a line of the diff, then chooses to reject, save for later, ask Vidar to revise or accept the patch, with the terminal run below"
+            className="rounded-lg"
+          />
+        </div>
+
+        <Body>
+          Engineers can comment directly on the diff and ask VIDAR to revise the patch using their
+          feedback.
+        </Body>
       </section>
 
       {/* ── The pivot ── */}
       <section className="case-section">
-        <H2>The GUI did its job. It was just in the wrong place.</H2>
+        <H2>The GUI worked. Engineers still wanted their terminal.</H2>
         <Body>
-          We ran usability sessions with Android security engineers and checked the GUI against
-          those three principles. It held up. The bigger problem was that it was a GUI at all.
+          We ran usability sessions with Android security engineers, and the GUI held up. But even
+          with a GUI that worked, they still preferred a CLI workflow, because the terminal is where
+          they already live.
         </Body>
 
         <div className="case-block grid grid-cols-1 items-center gap-4 sm:grid-cols-[1fr_auto_1fr]">
@@ -211,7 +244,7 @@ export default function CaseGoogle() {
           </div>
 
           <span aria-hidden="true" className="justify-self-center text-2xl text-ink-mute">
-            &#10230;
+            +
           </span>
 
           <div className="space-y-2 rounded-lg border border-ink/15 px-5 py-4">
@@ -223,9 +256,9 @@ export default function CaseGoogle() {
 
         <Callout label="The pivot" accent>
           <Body>
-            The engineers we tested with live in their terminal. Switching to a GUI broke their
-            flow, however well it was designed. So we rebuilt the interface as a CLI, and it finally
-            fit the way they work.
+            So we decided to build the CLI as the primary interface, and kept the GUI as a secondary
+            prototype. Engineers work where they already are, and the GUI is still there for anyone
+            who wants it.
           </Body>
         </Callout>
       </section>
@@ -241,13 +274,14 @@ export default function CaseGoogle() {
         </Body>
         <Body>
           Early on, I designed a GUI for Android security engineers, assuming a visual tool would
-          make patch porting easier to approach. Their feedback moved us to a command-line
-          interface, because that’s where they already worked.
+          make patch porting easier to approach. Usability testing showed the GUI worked, but
+          engineers still preferred a command-line workflow, because that’s where they already
+          worked. So the CLI became the primary interface, with the GUI as a secondary prototype.
         </Body>
         <Body>
           Learning to build a CLI was a technical stretch. The bigger lesson was about design: a
-          polished GUI that pulls an engineer out of their terminal adds friction, however good it
-          looks.
+          polished GUI can work well and still not be the first place an engineer reaches for. Meeting
+          them in their terminal mattered more than how good the GUI looked.
         </Body>
         <Body>
           It also changed how I think about AI tools. When the system underneath is a black box,

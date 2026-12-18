@@ -31,16 +31,13 @@ if (window.location.pathname === '/home-next') {
 }
 
 /*
-  Pages that bring their own top bar and sign-off, so they skip the site-wide
-  Footer: the homepage, About and the playground, sharing the wide top bar.
+  Pages that bring their own sign-off, so they skip the site-wide Footer:
+  the homepage, About and the playground.
 */
-/* The landing page's bar spans the page (Figma "PORTFOLIO", 638:3672). */
-const WideNav = () => <SiteNav wide />
-const HOME = { Page: HomeLanding, Nav: WideNav }
 const STANDALONE = {
-  '/': HOME,
-  '/about': { Page: AboutNext, Nav: WideNav },
-  '/playground': { Page: Playground, Nav: WideNav },
+  '/': HomeLanding,
+  '/about': AboutNext,
+  '/playground': Playground,
 }
 
 export default function App() {
@@ -52,10 +49,10 @@ export default function App() {
 
   // Anything unknown lands on the homepage.
   if (!Page) {
-    const { Page: Standalone, Nav: StandaloneNav } = STANDALONE[route] ?? HOME
+    const Standalone = STANDALONE[route] ?? HomeLanding
     return (
       <>
-        <StandaloneNav />
+        <SiteNav />
         {/* Inspect: fixed, so outside the smoothed content. */}
         <InspectLayer />
         <InspectToolbar />
@@ -70,14 +67,14 @@ export default function App() {
 
   return (
     <>
-      {/* Fixed, so it stays outside the smoothed content — see useSmoothScroll.
-          Case studies get the compact bar; the main pages bring the wide one. */}
+      {/* Fixed, so it stays outside the smoothed content — see useSmoothScroll. */}
       <SiteNav />
       <InspectLayer />
       <InspectToolbar />
 
       <div id="smooth-wrapper">
-        <div id="smooth-content">
+        {/* The homepage's paper grain, behind the case study and its footer. */}
+        <div id="smooth-content" className="bg-noise">
           <Page />
           <Footer />
         </div>

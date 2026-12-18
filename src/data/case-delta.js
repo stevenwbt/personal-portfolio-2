@@ -1,7 +1,8 @@
 import hero from '../assets/delta/hero.jpg'
 import team from '../assets/delta/team.jpg'
+import problems from '../assets/delta/problems.png'
 
-export const IMAGES = { hero, team }
+export const IMAGES = { hero, team, problems }
 
 export const SECTIONS = [
   { id: 'overview', label: 'Overview' },
@@ -24,54 +25,30 @@ export const META = [
   },
 ]
 
-/* The four frictions brokers and employers kept hitting. */
-export const FRICTIONS = [
-  {
-    n: '01',
-    title: 'Redundant steps across the flow',
-    body: 'Users were asked for the same information in more than one place. With no clear sense of progress, it was hard to tell what was done and what was left.',
-  },
-  {
-    n: '02',
-    title: 'No sense of where you are',
-    body: "Enrollment is a long chain of decisions. With no visible progress, users couldn't tell where they were or how much was left.",
-  },
-  {
-    n: '03',
-    title: 'New products, old structure',
-    body: "Ancillary expansion added new product lines to a flow that wasn't built for them. Navigation got confusing, and it was unclear where the paths split between product types.",
-  },
-  {
-    n: '04',
-    title: 'Two user types, one unclear path',
-    body: 'Brokers and employers come to enrollment with different needs, but they got the same experience. That caused friction for both, for different reasons.',
-  },
-]
-
 export const PHASES = [
   {
     n: '01',
     title: 'Research',
-    body: 'Ran user interviews with the PM intern and found the key pain points, even with our researcher out.',
+    body: 'Conducted user interviews with my fellow PM intern and synthesized key pain points.',
   },
   {
     n: '02',
     title: 'Ideation',
-    body: 'Proposed a stepper component with two designers, then wireframed the broker and employer flows in mid-fi.',
+    body: 'Stepper component, then wireframed the broker and employer flows in mid-fidelity.',
   },
   {
     n: '03',
-    title: 'Hi-fi design',
-    body: 'Turned the wireframes into high-fidelity designs for the whole enrollment flow.',
+    title: 'High fidelity',
+    body: 'Turned the wireframes to higher fidelity for the whole enrollment flow.',
   },
   {
     n: '04',
     title: 'Usability testing',
-    body: 'Tested the hi-fi prototype and iterated on the biggest friction points.',
+    body: 'Tested the prototype and iterated on the biggest friction points.',
   },
   {
     n: '05',
     title: 'Dev handoff',
-    body: 'Kept design change logs so the dev team could follow what changed.',
+    body: 'Kept design change logs so the dev team (based in Ireland!) could follow what changed. Also contributed in documenting the new design system.',
   },
 ]

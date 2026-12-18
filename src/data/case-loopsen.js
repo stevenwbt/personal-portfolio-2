@@ -41,26 +41,6 @@ export const META = [
 export const HERO_ALT =
   'Three Loopsen phones, Listening, Here’s what we heard, and Friday’s Home, beside the Loopsen wordmark'
 
-/* The problem, from each side of the table. */
-export const PROBLEM_SIDES = [
-  {
-    label: 'For the user',
-    title: 'Tasks are saved but the context is lost.',
-    body: [
-      'To-do apps remember tasks, not thoughts.',
-      'People waste time reconstructing context instead of picking up where they left off.',
-    ],
-  },
-  {
-    label: 'For the business',
-    title: 'Easy to adopt, harder to retain.',
-    body: [
-      'Productivity shouldn’t feel like another task.',
-      'Retention depends on making capture effortless and returning worthwhile.',
-    ],
-  },
-]
-
 export const HMW = 'How might we let people close the day without losing their place?'
 
 export const HEARD = [
