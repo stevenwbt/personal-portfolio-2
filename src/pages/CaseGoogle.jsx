@@ -86,6 +86,82 @@ export default function CaseGoogle() {
         </dl>
       </section>
 
+      {/* ── Design ── */}
+      <section id="design" className="case-section scroll-mt-32">
+        <Eyebrow>Design</Eyebrow>
+        <H2>From run progress to patch review.</H2>
+        <Body>
+          The GUI gives engineers one place to track a patching run, see which patches need
+          review, and inspect proposed changes.
+        </Body>
+
+        <div className="case-block">
+          <Clip
+            src={IMAGES.run}
+            poster={IMAGES.runPoster}
+            ratio="16 / 9"
+            label="A Vidar run: the pipeline's stages check off one by one while the AI resolves a patch, and patches that need review collect below with their confidence and test results"
+            className="rounded-lg"
+          />
+        </div>
+
+        <Body>
+          Patches enter the review queue while the run continues. Severity, model confidence, and
+          test results help engineers decide what to review first.
+        </Body>
+
+        <div className="case-block">
+          <Clip
+            src={IMAGES.review}
+            poster={IMAGES.reviewPoster}
+            ratio="16 / 9"
+            label="Reviewing a patch in Vidar: the engineer leaves a comment on a line of the diff, then chooses to reject, save for later, ask Vidar to revise or accept the patch, with the terminal run below"
+            className="rounded-lg"
+          />
+        </div>
+
+        <Body>
+          Engineers can comment directly on the diff and ask VIDAR to revise the patch using their
+          feedback.
+        </Body>
+      </section>
+
+      {/* ── The pivot ── */}
+      <section className="case-section">
+        <H2>The GUI worked. Engineers still wanted their terminal.</H2>
+        <Body>
+          We ran usability sessions with Android security engineers, and the GUI held up. But even
+          with a GUI that worked, they still preferred a CLI workflow, because the terminal is where
+          they already live.
+        </Body>
+
+        <div className="case-block grid grid-cols-1 items-center gap-4 sm:grid-cols-[1fr_auto_1fr]">
+          <div className="space-y-2 rounded-lg border border-ink/15 px-5 py-4">
+            <Eyebrow>{PIVOT[0].label}</Eyebrow>
+            <p className="font-serif text-[1.05rem]">{PIVOT[0].title}</p>
+            <Body>{PIVOT[0].body}</Body>
+          </div>
+
+          <span aria-hidden="true" className="justify-self-center text-2xl text-ink-mute">
+            +
+          </span>
+
+          <div className="space-y-2 rounded-lg border border-ink/15 px-5 py-4">
+            <Eyebrow>{PIVOT[1].label}</Eyebrow>
+            <p className="font-serif text-[1.05rem]">{PIVOT[1].title}</p>
+            <Body>{PIVOT[1].body}</Body>
+          </div>
+        </div>
+
+        <Callout label="The pivot" accent>
+          <Body>
+            So we decided to build the CLI as the primary interface, and kept the GUI as a secondary
+            prototype. Engineers work where they already are, and the GUI is still there for anyone
+            who wants it.
+          </Body>
+        </Callout>
+      </section>
+
       {/* ── Pipeline ── */}
       <section className="case-section">
         <H2>Four stages, so engineers get a patch instead of a conflict.</H2>
@@ -185,82 +261,6 @@ export default function CaseGoogle() {
             exact step?
           </p>
         </div>
-      </section>
-
-      {/* ── Design ── */}
-      <section id="design" className="case-section scroll-mt-32">
-        <Eyebrow>Design</Eyebrow>
-        <H2>From run progress to patch review.</H2>
-        <Body>
-          The GUI gives engineers one place to track a patching run, see which patches need
-          review, and inspect proposed changes.
-        </Body>
-
-        <div className="case-block">
-          <Clip
-            src={IMAGES.run}
-            poster={IMAGES.runPoster}
-            ratio="16 / 9"
-            label="A Vidar run: the pipeline's stages check off one by one while the AI resolves a patch, and patches that need review collect below with their confidence and test results"
-            className="rounded-lg"
-          />
-        </div>
-
-        <Body>
-          Patches enter the review queue while the run continues. Severity, model confidence, and
-          test results help engineers decide what to review first.
-        </Body>
-
-        <div className="case-block">
-          <Clip
-            src={IMAGES.review}
-            poster={IMAGES.reviewPoster}
-            ratio="16 / 9"
-            label="Reviewing a patch in Vidar: the engineer leaves a comment on a line of the diff, then chooses to reject, save for later, ask Vidar to revise or accept the patch, with the terminal run below"
-            className="rounded-lg"
-          />
-        </div>
-
-        <Body>
-          Engineers can comment directly on the diff and ask VIDAR to revise the patch using their
-          feedback.
-        </Body>
-      </section>
-
-      {/* ── The pivot ── */}
-      <section className="case-section">
-        <H2>The GUI worked. Engineers still wanted their terminal.</H2>
-        <Body>
-          We ran usability sessions with Android security engineers, and the GUI held up. But even
-          with a GUI that worked, they still preferred a CLI workflow, because the terminal is where
-          they already live.
-        </Body>
-
-        <div className="case-block grid grid-cols-1 items-center gap-4 sm:grid-cols-[1fr_auto_1fr]">
-          <div className="space-y-2 rounded-lg border border-ink/15 px-5 py-4">
-            <Eyebrow>{PIVOT[0].label}</Eyebrow>
-            <p className="font-serif text-[1.05rem]">{PIVOT[0].title}</p>
-            <Body>{PIVOT[0].body}</Body>
-          </div>
-
-          <span aria-hidden="true" className="justify-self-center text-2xl text-ink-mute">
-            +
-          </span>
-
-          <div className="space-y-2 rounded-lg border border-ink/15 px-5 py-4">
-            <Eyebrow>{PIVOT[1].label}</Eyebrow>
-            <p className="font-serif text-[1.05rem]">{PIVOT[1].title}</p>
-            <Body>{PIVOT[1].body}</Body>
-          </div>
-        </div>
-
-        <Callout label="The pivot" accent>
-          <Body>
-            So we decided to build the CLI as the primary interface, and kept the GUI as a secondary
-            prototype. Engineers work where they already are, and the GUI is still there for anyone
-            who wants it.
-          </Body>
-        </Callout>
       </section>
 
       {/* ── Reflection ── */}

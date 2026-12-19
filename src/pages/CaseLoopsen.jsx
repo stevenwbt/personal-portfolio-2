@@ -327,6 +327,12 @@ export default function CaseLoopsen() {
 
       <HowMightWe />
 
+      {/* ── The solution ── */}
+      <section id="solution" className="case-section scroll-mt-32">
+        <Intro label="The Solution" />
+        <Cooking />
+      </section>
+
       {/* ── Research ── */}
       <section id="research" className="case-section scroll-mt-32">
         {/* TODO(Steven): the doc says "[X] interviews". Add the count if you want it here. */}
@@ -346,12 +352,6 @@ export default function CaseLoopsen() {
           without adding another responsibility.
         </Intro>
         <Principles />
-      </section>
-
-      {/* ── The solution ── */}
-      <section id="solution" className="case-section scroll-mt-32">
-        <Intro label="The Solution" />
-        <Cooking />
       </section>
 
       {/* ── Designing the AI ── */}

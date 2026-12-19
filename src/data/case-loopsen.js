@@ -16,9 +16,9 @@ export const LIVE_URL = 'https://loopsen-prototype.expo.app'
 export const SECTIONS = [
   { id: 'overview', label: 'Overview' },
   { id: 'problem', label: 'Problem' },
+  { id: 'solution', label: 'The Solution' },
   { id: 'research', label: 'Research' },
   { id: 'principles', label: 'Principles' },
-  { id: 'solution', label: 'The Solution' },
   { id: 'ai', label: 'Designing the AI' },
   { id: 'build', label: 'Building It' },
   { id: 'testing', label: 'Testing' },

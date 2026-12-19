@@ -1,24 +1,27 @@
 import Link from './Link'
-import GlowBackground from './GlowBackground'
-import googleLogo from '../assets/home2/google-logo.png'
-import android from '../assets/home2/android.png'
+/* Google's thumbnail is the Vidar Android animation: the agent at work, then
+   the Google and Android marks over the warm glow. */
+import googleVideo from '../assets/images/work-google.webm'
+import googlePoster from '../assets/images/work-google-poster.jpg'
 /* Loopsen's thumbnail is its motion piece: the loop drawn, the wordmark, then
    the voice note becoming a card. An animated WebP, so it plays and loops on
    its own like an image. */
 import loopsenThumb from '../assets/home2/loopsen-thumb.webp'
-/* Delta Dental, Accordant, Switchback and Flux reuse their motion thumbnails
-   from the old homepage. */
+/* Accordant, Switchback and Flux reuse their motion thumbnails from the old
+   homepage. Delta Dental's is its own animation: the wordmark, then the
+   enrollment screen under the logo. */
 import switchbackVideo from '../assets/images/work-switchback.webm'
 import switchbackPoster from '../assets/images/work-switchback-poster.jpg'
 import fluxVideo from '../assets/images/work-flux.webm'
 import fluxPoster from '../assets/images/work-flux.png'
-import ddMotion from '../assets/images/work-dd.webp'
+import ddVideo from '../assets/images/work-dd.webm'
+import ddPoster from '../assets/images/work-dd-poster.jpg'
 import accordantVideo from '../assets/images/work-accordant.webm'
 import accordantPoster from '../assets/images/work-accordant.png'
 
-/* Google is composed from its pieces over a glow. Every other card is one
-   moving thumbnail filling the card: an animated WebP (Loopsen, Delta Dental)
-   or a muted looping video (Accordant, Switchback, Flux). */
+/* Every card is one moving thumbnail filling the card: an animated WebP
+   (Loopsen) or a muted looping video (Google, Delta Dental, Accordant,
+   Switchback, Flux). */
 const imageArt = (src) =>
   function ImageArt() {
     return <img src={src} alt="" className="absolute inset-0 size-full object-cover" />
@@ -45,11 +48,10 @@ const videoArt = (src, poster) =>
   }
 const SwitchbackArt = videoArt(switchbackVideo, switchbackPoster)
 const FluxArt = videoArt(fluxVideo, fluxPoster)
-/* Accordant's clip is wider than the card, and both old covers carry their own
-   rounded frame line. Accordant sits whole across the card's middle (its white
-   ground meets the card's above and below), zoomed a touch inside a clipping
-   box so that frame line falls outside it. Delta Dental fills the card from
-   the top, keeping its wordmark, zoomed the same way. */
+/* Accordant's clip is wider than the card, and its old cover carries its own
+   rounded frame line. It sits whole across the card's middle (its white ground
+   meets the card's above and below), zoomed a touch inside a clipping box so
+   that frame line falls outside it. */
 const AccordantArt = () => (
   <div className="absolute inset-x-0 top-1/2 aspect-[1600/790] -translate-y-1/2 overflow-hidden">
     <video
@@ -64,29 +66,33 @@ const AccordantArt = () => (
     />
   </div>
 )
+/* Delta Dental's clip is 16:9 in a 4:3 card: it fills the card, its sides
+   cropped, the logo and screen staying in the middle. No frame line, so no zoom. */
 const DeltaArt = () => (
-  <img
-    src={ddMotion}
-    alt=""
-    className="absolute inset-0 size-full origin-[50%_30%] scale-[1.04] object-cover object-top"
+  <video
+    src={ddVideo}
+    poster={ddPoster}
+    autoPlay
+    muted
+    loop
+    playsInline
+    preload="metadata"
+    className="absolute inset-0 size-full object-cover"
   />
 )
 
+/* Google's clip carries no frame line of its own, so it fills the card unzoomed. */
 const GoogleArt = () => (
-  <>
-    {/* A warm yellow-and-green glow behind the logos. */}
-    <GlowBackground />
-    <img
-      src={googleLogo}
-      alt=""
-      className="absolute top-[18.2%] left-1/2 h-[55.2%] w-[48.8%] -translate-x-1/2 object-cover"
-    />
-    <img
-      src={android}
-      alt=""
-      className="absolute top-[66.9%] left-1/2 h-[61.6%] w-[30.9%] -translate-x-1/2 object-cover"
-    />
-  </>
+  <video
+    src={googleVideo}
+    poster={googlePoster}
+    autoPlay
+    muted
+    loop
+    playsInline
+    preload="metadata"
+    className="absolute inset-0 size-full object-cover"
+  />
 )
 
 /*

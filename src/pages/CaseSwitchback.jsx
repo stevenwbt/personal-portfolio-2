@@ -104,83 +104,6 @@ export default function CaseSwitchback() {
         </div>
       </section>
 
-      {/* ── Research ── */}
-      <section id="research" className="case-section scroll-mt-32">
-        <Eyebrow>Research</Eyebrow>
-        <H2>That hike gave me a starting point.</H2>
-        <Body>
-        I revisited our trip, compared existing products, 
-        and reviewed research on outdoor preparation and group activities. 
-        These informed the concept although I haven’t conducted user studies yet.
-        </Body>
-
-        <div className="case-block grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {METHODS.map((m) => (
-            <div key={m.label} className="space-y-2 rounded-xl border border-ink/12 px-5 py-4">
-              <p className="font-mono text-[0.68rem] tracking-[0.1em] text-ink-mute uppercase">
-                {m.label}
-              </p>
-              <Body>{m.body}</Body>
-            </div>
-          ))}
-        </div>
-
-        <Body>
-        The question I wanted to explore: how can scattered messages become a plan everyone understands?
-        </Body>
-
-        <div className="case-block grid grid-cols-1 gap-6 sm:grid-cols-3">
-          {SIGNALS.map((s) => (
-            <div key={s.stat} className="metric space-y-1" style={{ '--span': 1 }}>
-              <p className="font-serif text-[clamp(1.8rem,3vw,2.6rem)] leading-none">{s.stat}</p>
-              <p className="text-[0.95rem] leading-snug text-ink-soft">{s.body}</p>
-              <p className="font-mono text-[0.62rem] tracking-[0.08em] text-ink-faint uppercase">
-                {s.source}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="case-section">
-        <H2>Where does planning a hike together fit in?</H2>
-        <Body>
-        I reviewed eight products covering trail discovery, navigation, and trip planning. 
-        This helped narrow Switchback’s focus: helping small groups prepare for a day hike and adjust the plan together.
-        </Body>
-
-        {/* The eight apps sitting in a frosted, dock-like tray. */}
-        <div className="case-block">
-          <div className="w-full rounded-[1.75rem] border border-white/70 bg-white/45 px-3 py-2 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.9)] ring-1 ring-ink/8 backdrop-blur-xl backdrop-saturate-150">
-            <img
-              src={appIcons}
-              alt="App icons for AllTrails, Gaia GPS, FarOut, onX Backcountry, Komoot, Strava, TrailSync, and Switchback"
-              loading="lazy"
-              decoding="async"
-              className="w-full"
-            />
-          </div>
-        </div>
-
-        <div className="case-block">
-          <div className="hidden grid-cols-[minmax(0,10rem)_minmax(0,14rem)_minmax(0,1fr)] gap-6 pb-2 font-mono text-[0.62rem] tracking-[0.1em] text-ink-mute uppercase sm:grid">
-            <p>Product</p>
-            <p>Main focus</p>
-            <p>What it offers</p>
-          </div>
-          {LANDSCAPE.map((row) => (
-            <LandscapeRow key={row.product} row={row} />
-          ))}
-        </div>
-
-        <Callout label="The opportunity">
-          <Body>
-            Help small groups work out the details that get buried in a group chat: who’s bringing what,
-            when to leave, and what to do if plans change.          
-           </Body>
-        </Callout>
-      </section>
-
       {/* ── The product ── */}
       <section id="product" className="case-section scroll-mt-32">
         <Eyebrow>The Product</Eyebrow>
@@ -296,6 +219,83 @@ export default function CaseSwitchback() {
         stay within the group. Each feature helps people prepare, make decisions, 
         or remember the day together.
         </Body>
+      </section>
+
+      {/* ── Research ── */}
+      <section id="research" className="case-section scroll-mt-32">
+        <Eyebrow>Research</Eyebrow>
+        <H2>That hike gave me a starting point.</H2>
+        <Body>
+        I revisited our trip, compared existing products, 
+        and reviewed research on outdoor preparation and group activities. 
+        These informed the concept although I haven’t conducted user studies yet.
+        </Body>
+
+        <div className="case-block grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {METHODS.map((m) => (
+            <div key={m.label} className="space-y-2 rounded-xl border border-ink/12 px-5 py-4">
+              <p className="font-mono text-[0.68rem] tracking-[0.1em] text-ink-mute uppercase">
+                {m.label}
+              </p>
+              <Body>{m.body}</Body>
+            </div>
+          ))}
+        </div>
+
+        <Body>
+        The question I wanted to explore: how can scattered messages become a plan everyone understands?
+        </Body>
+
+        <div className="case-block grid grid-cols-1 gap-6 sm:grid-cols-3">
+          {SIGNALS.map((s) => (
+            <div key={s.stat} className="metric space-y-1" style={{ '--span': 1 }}>
+              <p className="font-serif text-[clamp(1.8rem,3vw,2.6rem)] leading-none">{s.stat}</p>
+              <p className="text-[0.95rem] leading-snug text-ink-soft">{s.body}</p>
+              <p className="font-mono text-[0.62rem] tracking-[0.08em] text-ink-faint uppercase">
+                {s.source}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="case-section">
+        <H2>Where does planning a hike together fit in?</H2>
+        <Body>
+        I reviewed eight products covering trail discovery, navigation, and trip planning. 
+        This helped narrow Switchback’s focus: helping small groups prepare for a day hike and adjust the plan together.
+        </Body>
+
+        {/* The eight apps sitting in a frosted, dock-like tray. */}
+        <div className="case-block">
+          <div className="w-full rounded-[1.75rem] border border-white/70 bg-white/45 px-3 py-2 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.9)] ring-1 ring-ink/8 backdrop-blur-xl backdrop-saturate-150">
+            <img
+              src={appIcons}
+              alt="App icons for AllTrails, Gaia GPS, FarOut, onX Backcountry, Komoot, Strava, TrailSync, and Switchback"
+              loading="lazy"
+              decoding="async"
+              className="w-full"
+            />
+          </div>
+        </div>
+
+        <div className="case-block">
+          <div className="hidden grid-cols-[minmax(0,10rem)_minmax(0,14rem)_minmax(0,1fr)] gap-6 pb-2 font-mono text-[0.62rem] tracking-[0.1em] text-ink-mute uppercase sm:grid">
+            <p>Product</p>
+            <p>Main focus</p>
+            <p>What it offers</p>
+          </div>
+          {LANDSCAPE.map((row) => (
+            <LandscapeRow key={row.product} row={row} />
+          ))}
+        </div>
+
+        <Callout label="The opportunity">
+          <Body>
+            Help small groups work out the details that get buried in a group chat: who’s bringing what,
+            when to leave, and what to do if plans change.          
+           </Body>
+        </Callout>
       </section>
 
       {/* ── Positioning ── */}

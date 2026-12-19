@@ -13,8 +13,8 @@ export const IMAGES = { hero, bereal, workflow, pipeline, pipelineStill, run, ru
 export const SECTIONS = [
   { id: 'overview', label: 'Overview' },
   { id: 'problem', label: 'Problem' },
-  { id: 'design-process', label: 'Design Process' },
   { id: 'design', label: 'Design' },
+  { id: 'design-process', label: 'Design Process' },
   { id: 'reflection', label: 'Reflection' },
 ]
 

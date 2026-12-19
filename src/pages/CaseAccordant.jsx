@@ -81,7 +81,6 @@ export default function CaseAccordant() {
     >
       {/* ── Overview ── */}
       <section id="overview" className="case-section scroll-mt-32">
-        <Slot label="Overview visual" />
         <Eyebrow>Overview</Eyebrow>
         <H2>A decision-support layer for design systems.</H2>
         <Body>
@@ -136,6 +135,83 @@ export default function CaseAccordant() {
             </div>
           ))}
         </div>
+      </section>
+
+      {/* ── How it works ── */}
+      <section id="how-it-works" className="case-section scroll-mt-32">
+        <Eyebrow>How It Works</Eyebrow>
+        <H2>A walkthrough inside Stex.</H2>
+        <Body>
+          The walkthrough below is set inside Stex, a fictional enterprise company I used as a
+          working context for the prototype.
+        </Body>
+
+        <Figure src={IMAGES.stex} alt="Stex, the fictional enterprise stack" />
+
+        <ul className="case-block space-y-3">
+          {STEX_FACTS.map((f) => (
+            <Arrow key={f}>{f}</Arrow>
+          ))}
+        </ul>
+      </section>
+
+      <section className="case-section">
+        <H2>Two ways to get started.</H2>
+        <Body>
+          It works whether your design system is fully documented or mostly lives in people&rsquo;s
+          heads.
+        </Body>
+
+        <div className="case-block grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {PATHS.map((p) => (
+            <div key={p.label} className="space-y-3 rounded-sm border border-ink/20 px-5 py-4">
+              <p className="font-mono text-[0.68rem] tracking-[0.1em] text-ink-mute uppercase">
+                {p.label}
+              </p>
+              <p className="font-serif text-[1.3rem]">{p.title}</p>
+              <p className="text-[0.98rem] font-semibold">{p.lede}</p>
+              <Body>{p.body}</Body>
+            </div>
+          ))}
+        </div>
+
+        <div className="case-block rounded-sm border border-dashed border-accent-hot bg-accent-wash px-5 py-4">
+          <Eyebrow>Both paths</Eyebrow>
+          <p className="mt-2 font-serif text-[1.25rem]">Designers sign in to the plugin once.</p>
+        </div>
+      </section>
+
+      <section className="case-section">
+        {/*
+          The walkthrough: each screen at the article's full width with its
+          caption underneath, so the screen is read first and the copy explains
+          what was just seen. Beside a column of copy these ran at 70% width —
+          too small to make out a component name.
+        */}
+        {WALKTHROUGH.map((w) => (
+          <figure key={w.n} className="case-block m-0">
+            {w.clip ? (
+              <Clip
+                src={CLIPS[w.clip].src}
+                ratio={CLIPS[w.clip].ratio}
+                label={`${w.area}: ${w.title}`}
+                className="border border-ink/15"
+              />
+            ) : (
+              <Slot label={`${w.area} screen`} ratio="16 / 9" />
+            )}
+
+            <figcaption className="mt-6">
+              <p className="font-mono text-[0.68rem] tracking-[0.1em] text-ink-mute uppercase">
+                {w.n} | {w.area}
+              </p>
+              <p className="mt-[15px] font-serif text-[clamp(1.25rem,1.8vw,1.6rem)] leading-[1.15] text-balance">
+                {w.title}
+              </p>
+              <Body className="mt-[20px]">{w.body}</Body>
+            </figcaption>
+          </figure>
+        ))}
       </section>
 
       <section className="case-section">
@@ -311,81 +387,6 @@ export default function CaseAccordant() {
         </Rule>
       </section>
 
-      <section id="how-it-works" className="case-section scroll-mt-32">
-        <Eyebrow>How It Works</Eyebrow>
-        <H2>A walkthrough inside Stex.</H2>
-        <Body>
-          The walkthrough below is set inside Stex, a fictional enterprise company I used as a
-          working context for the prototype.
-        </Body>
-
-        <Figure src={IMAGES.stex} alt="Stex, the fictional enterprise stack" />
-
-        <ul className="case-block space-y-3">
-          {STEX_FACTS.map((f) => (
-            <Arrow key={f}>{f}</Arrow>
-          ))}
-        </ul>
-      </section>
-
-      <section className="case-section">
-        <H2>Two ways to get started.</H2>
-        <Body>
-          It works whether your design system is fully documented or mostly lives in people&rsquo;s
-          heads.
-        </Body>
-
-        <div className="case-block grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {PATHS.map((p) => (
-            <div key={p.label} className="space-y-3 rounded-sm border border-ink/20 px-5 py-4">
-              <p className="font-mono text-[0.68rem] tracking-[0.1em] text-ink-mute uppercase">
-                {p.label}
-              </p>
-              <p className="font-serif text-[1.3rem]">{p.title}</p>
-              <p className="text-[0.98rem] font-semibold">{p.lede}</p>
-              <Body>{p.body}</Body>
-            </div>
-          ))}
-        </div>
-
-        <div className="case-block rounded-sm border border-dashed border-accent-hot bg-accent-wash px-5 py-4">
-          <Eyebrow>Both paths</Eyebrow>
-          <p className="mt-2 font-serif text-[1.25rem]">Designers sign in to the plugin once.</p>
-        </div>
-      </section>
-
-      <section className="case-section">
-        {/*
-          The walkthrough: each screen at the article's full width with its
-          caption underneath, so the screen is read first and the copy explains
-          what was just seen. Beside a column of copy these ran at 70% width —
-          too small to make out a component name.
-        */}
-        {WALKTHROUGH.map((w) => (
-          <figure key={w.n} className="case-block m-0">
-            {w.clip ? (
-              <Clip
-                src={CLIPS[w.clip].src}
-                ratio={CLIPS[w.clip].ratio}
-                label={`${w.area}: ${w.title}`}
-              />
-            ) : (
-              <Slot label={`${w.area} screen`} ratio="16 / 9" />
-            )}
-
-            <figcaption className="mt-6">
-              <p className="font-mono text-[0.68rem] tracking-[0.1em] text-ink-mute uppercase">
-                {w.n} | {w.area}
-              </p>
-              <p className="mt-[15px] font-serif text-[clamp(1.25rem,1.8vw,1.6rem)] leading-[1.15] text-balance">
-                {w.title}
-              </p>
-              <Body className="mt-[20px]">{w.body}</Body>
-            </figcaption>
-          </figure>
-        ))}
-      </section>
-
       {/* ── Reflection ── */}
       <section id="reflection" className="case-section scroll-mt-32">
         <Eyebrow>Reflection</Eyebrow>
@@ -407,6 +408,7 @@ export default function CaseAccordant() {
             src={CLIPS.future.src}
             ratio={CLIPS.future.ratio}
             label="Where Accordant goes next"
+            className="border border-ink/15"
           />
         </div>
       </section>

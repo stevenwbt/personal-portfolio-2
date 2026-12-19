@@ -12,8 +12,8 @@ export const IMAGES = { hero, landscape }
 export const SECTIONS = [
   { id: 'overview', label: 'Overview' },
   { id: 'problem', label: 'Problem' },
+  { id: 'design-process', label: 'Design' },
   { id: 'research', label: 'Research' },
-  { id: 'design-process', label: 'Design Process' },
   { id: 'reflection', label: 'Reflection' },
 ]
 

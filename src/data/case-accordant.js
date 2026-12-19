@@ -38,8 +38,8 @@ export const CLIPS = {
 export const SECTIONS = [
   { id: 'overview', label: 'Overview' },
   { id: 'problem', label: 'Problem' },
-  { id: 'design-principles', label: 'Design Principles' },
   { id: 'how-it-works', label: 'How It Works' },
+  { id: 'design-principles', label: 'Design Principles' },
   { id: 'reflection', label: 'Reflection' },
 ]
 

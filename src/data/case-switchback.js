@@ -36,8 +36,8 @@ import gallery9 from '../assets/switchback/gallery-9.jpg'
 export const SECTIONS = [
   { id: 'overview', label: 'Overview' },
   { id: 'problem', label: 'Problem' },
-  { id: 'research', label: 'Research' },
   { id: 'product', label: 'The Product' },
+  { id: 'research', label: 'Research' },
   { id: 'positioning', label: 'Positioning' },
   { id: 'reflection', label: 'Reflection' },
 ]

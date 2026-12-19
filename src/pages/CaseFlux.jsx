@@ -46,6 +46,45 @@ export default function CaseFlux() {
         </Callout>
       </section>
 
+      {/* ── Design ── */}
+      <section id="design-process" className="case-section scroll-mt-32">
+        <Eyebrow>Design</Eyebrow>
+        <H2>Four pages, one async-first rhythm.</H2>
+        <Body>
+          FLUX is built around four main pages. Each one branches into its own set of features.
+        </Body>
+
+        <dl className="case-block grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {PAGES.map((p) => (
+            <NumberedCard key={p.n} n={p.n} title={p.title}>
+              {p.body}
+            </NumberedCard>
+          ))}
+        </dl>
+      </section>
+
+      <section className="case-section">
+        <H2>Six interactions that make async feel intentional.</H2>
+
+        {FEATURES.map((f) => (
+          <div
+            key={f.n}
+            className="case-block grid grid-cols-1 gap-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)]"
+          >
+            <div className="space-y-3">
+              <p className="font-mono text-[0.68rem] tracking-[0.1em] text-ink-mute uppercase">
+                {f.n} &middot; {f.area}
+              </p>
+              <p className="font-serif text-[clamp(1.25rem,1.8vw,1.6rem)] leading-[1.15] text-balance">
+                {f.title}
+              </p>
+              <Body>{f.body}</Body>
+            </div>
+            <Clip src={f.clip} label={`${f.area}: ${f.title}`} />
+          </div>
+        ))}
+      </section>
+
       {/* ── Research ── */}
       <section id="research" className="case-section scroll-mt-32">
         <Eyebrow>Research</Eyebrow>
@@ -100,45 +139,6 @@ export default function CaseFlux() {
             </NumberedCard>
           ))}
         </dl>
-      </section>
-
-      {/* ── Design process ── */}
-      <section id="design-process" className="case-section scroll-mt-32">
-        <Eyebrow>Design Process</Eyebrow>
-        <H2>Four pages, one async-first rhythm.</H2>
-        <Body>
-          FLUX is built around four main pages. Each one branches into its own set of features.
-        </Body>
-
-        <dl className="case-block grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {PAGES.map((p) => (
-            <NumberedCard key={p.n} n={p.n} title={p.title}>
-              {p.body}
-            </NumberedCard>
-          ))}
-        </dl>
-      </section>
-
-      <section className="case-section">
-        <H2>Six interactions that make async feel intentional.</H2>
-
-        {FEATURES.map((f) => (
-          <div
-            key={f.n}
-            className="case-block grid grid-cols-1 gap-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)]"
-          >
-            <div className="space-y-3">
-              <p className="font-mono text-[0.68rem] tracking-[0.1em] text-ink-mute uppercase">
-                {f.n} &middot; {f.area}
-              </p>
-              <p className="font-serif text-[clamp(1.25rem,1.8vw,1.6rem)] leading-[1.15] text-balance">
-                {f.title}
-              </p>
-              <Body>{f.body}</Body>
-            </div>
-            <Clip src={f.clip} label={`${f.area}: ${f.title}`} />
-          </div>
-        ))}
       </section>
 
       {/* ── Reflection ── */}
